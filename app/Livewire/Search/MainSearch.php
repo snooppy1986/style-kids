@@ -13,6 +13,7 @@ class MainSearch extends Component
     public $products;
     public $categories;
     public $category=null;
+    public bool $home = false;
     public function mount()
     {
         $this->categories = Category::query()->whereNull('parent_id')->get();
@@ -72,6 +73,6 @@ class MainSearch extends Component
 
     public function render()
     {
-        return view('livewire.search.main-search');
+        return view('livewire.search.main-search-home');
     }
 }

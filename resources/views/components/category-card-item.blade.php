@@ -1,27 +1,26 @@
-<div class="col">
-    <div class="card rounded-0 product-card">
-        <a wire:navigate href="{{route('category.show', ['id'=>$category->id])}}">
-            <img src="{{$category->getThumbnail()}}" class="card-img-top border-bottom bg-dark-1" alt="Картинка {{$category->title}}">
-        </a>
-
-        <div class="list-group list-group-flush">
-            <a wire:navigate href="{{route('category.show', ['id'=>$category->id])}}" class="list-group-item bg-transparent">
-                <h6 class="mb-0 text-uppercase">{{$category->title}}</h6>
-            </a>
-
-            @isset($category->descendants)
+@php
+    $locale = session()->get('locale') ?: app()->getLocale();
+    $title = $locale === 'ru' ? $category->title_ru : $category->title_ua;
+@endphp
+<article class="cat-block">
+    <a class="cat-card" href="{{ route('category.show', ['id' => $category->id]) }}">
+        @if($category->getThumbnail())
+            <img src="{{ asset($category->getThumbnail()) }}" alt="{{ $title }}">
+        @endif
+        <span>{{ $title }}</span>
+    </a>
+    @isset($category->descendants)
+        @if($category->descendants->count())
+            <div class="cat-children">
                 @foreach($category->descendants as $child)
-                    <a wire:navigate href="{{route('category.show', ['id'=>$child->id])}}" class="list-group-item bg-transparent d-flex justify-content-between align-items-center">
-                        {{$child->title}}
+                    <a href="{{ route('category.show', ['id' => $child->id]) }}">
+                        {{ $locale === 'ru' ? $child->title_ru : $child->title_ua }}
                         @if($child->products->count() > 0)
-                            <span class="badge bg-primary rounded-pill">{{$child->products->count()}}</span>
+                            <b>{{ $child->products->count() }}</b>
                         @endif
-
                     </a>
                 @endforeach
-            @endisset
-
-
-        </div>
-    </div>
-</div>
+            </div>
+        @endif
+    @endisset
+</article>

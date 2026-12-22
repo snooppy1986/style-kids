@@ -18,7 +18,7 @@ class HomeController extends Controller
             ->whereHas('skus', $filter=function ($query){
                 $query->where('new', 1);
             })
-            ->with(['skus', 'comments'])
+            ->with(['skus.sizes.size', 'comments', 'categories'])
             ->where('active', '=', 1)
             ->limit(8)
             ->get();
@@ -27,7 +27,7 @@ class HomeController extends Controller
             ->whereHas('skus', $filter=function ($query){
                 $query->where('hit', 1);
             })
-            ->with(['skus', 'comments'])
+            ->with(['skus.sizes.size', 'comments', 'categories'])
             ->where('active', '=', 1)
             ->limit(12)
             ->get();

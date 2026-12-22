@@ -2,6 +2,8 @@
 namespace App\Traits;
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -16,23 +18,54 @@ trait FileProcessing
     }
 
     public static function downloadFileFromUrl($str, $type){
-        $urls = explode(', ', $str);
+        $filesData = [];
 
-        $filesData= [];
-        foreach ($urls as $url){
-            if(Str::isUrl($url)){
-                $fileName = basename($url);
-                $path = 'images/'.$type.'/'.$fileName;
+        foreach (explode(', ', (string) $str) as $url) {
+            $url = trim($url);
+
+            if (! Str::isUrl($url)) {
+                continue;
+            }
+
+            $fileName = basename(parse_url($url, PHP_URL_PATH) ?: $url);
+            $path = 'images/'.$type.'/'.$fileName;
+
+            if (Storage::disk('public')->exists($path)) {
                 $filesData[] = [
                     'path' => $path,
-                    'name' => $fileName
+                    'name' => $fileName,
                 ];
-                /*$filesData['path'] = $path;
-                $filesData['name'] = $fileName;*/
-
-                Storage::disk('public')->put($path, file_get_contents($url));
+                continue;
             }
+
+            try {
+                $response = Http::timeout(20)
+                    ->withHeaders(['User-Agent' => 'Mozilla/5.0'])
+                    ->get($url);
+
+                if (! $response->successful() || $response->body() === '') {
+                    Log::warning('Import image download failed.', [
+                        'url' => $url,
+                        'status' => $response->status(),
+                    ]);
+                    continue;
+                }
+
+                Storage::disk('public')->put($path, $response->body());
+            } catch (\Throwable $e) {
+                Log::warning('Import image download failed.', [
+                    'url' => $url,
+                    'error' => $e->getMessage(),
+                ]);
+                continue;
+            }
+
+            $filesData[] = [
+                'path' => $path,
+                'name' => $fileName,
+            ];
         }
+
         return $filesData;
     }
 }

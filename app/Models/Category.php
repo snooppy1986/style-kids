@@ -81,6 +81,10 @@ class Category extends Model
     }
     public function getThumbnail()
     {
+        if (! $this->thumbnail) {
+            return '';
+        }
+
         if(str_starts_with($this->thumbnail, 'http')){
             return $this->thumbnail;
         }

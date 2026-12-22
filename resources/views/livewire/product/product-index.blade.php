@@ -1,149 +1,90 @@
 @php
-    $min_price = $products ? $products->sortBy('price')->first()->price : null;
-    $max_price = $products ? $products->sortByDesc('price')->first()->price: null;
+    $locale = session()->get('locale') ?: app()->getLocale();
+    $skuPrices = collect($products?->getCollection() ?? [])
+        ->flatMap(fn ($product) => $product->skus->pluck('price'))
+        ->filter(fn ($price) => $price !== null);
+    $min_price = $skuPrices->min() ?? 0;
+    $max_price = $skuPrices->max() ?? 10000;
+    if ($min_price == $max_price) {
+        $max_price = $min_price + 1;
+    }
+    $pageTitle = $page_type === 'new' ? __('New items') : ($page_type === 'hit' ? __('Top sales') : __('All products'));
 @endphp
 
+<main class="wrap page-main" id="top">
+    <div class="page-head">
+        <div>
+            <div class="eyebrow">{{ __('Catalog') }}</div>
+            <h1>{{ $pageTitle }}</h1>
+        </div>
+        <a class="chip" href="{{ route('category.index') }}">{{ __('All categories') }}</a>
+    </div>
 
-
-<div  class="page-content">
-    <!--start breadcrumb-->
-    <section class="py-3 border-bottom border-top d-none d-md-flex bg-light">
-        <div class="container">
-            <div class="page-breadcrumb d-flex align-items-center">
-                <h3 class="breadcrumb-title pe-3">Все товары</h3>
-                <div class="ms-auto">
-                    {{\Diglactic\Breadcrumbs\Breadcrumbs::render('all_products')}}
+    <div class="shop-layout">
+        <aside>
+            <button class="btn btn-ghost btn-mobile-filter" type="button">{{ __('Filter') }}</button>
+            <div class="filter-sidebar filter-panel d-none d-xl-flex">
+                <div class="filter-head">
+                    <h2>{{ __('Filter') }}</h2>
+                    <button class="btn-mobile-filter-close icon-btn" type="button" aria-label="{{ __('Delete') }}">×</button>
+                </div>
+                <div class="filter-group">
+                    <h3>{{ __('Categories') }}</h3>
+                    <div class="filter-links">
+                        @foreach($categories as $category)
+                            <a href="{{ route('category.show', ['id' => $category->id]) }}">
+                                <span>{{ $locale === 'ru' ? $category->title_ru : $category->title_ua }}</span>
+                                @if(($category->recursive_products_count ?? $category->products->count()))
+                                    <b>{{ $category->recursive_products_count ?? $category->products->count() }}</b>
+                                @endif
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <h3>{{ __('Price') }}</h3>
+                    <div wire:ignore id="slider" class="price-slider"></div>
+                    <button type="button" onclick="sendPrice()" class="btn btn-primary">{{ __('Apply') }}</button>
                 </div>
             </div>
-        </div>
-    </section>
-    <!--end breadcrumb-->
-    <!--start shop area-->
-    <section class="py-4">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 col-xl-3">
-                    <div class="btn-mobile-filter d-xl-none"><i class='bx bx-slider-alt'></i>
-                    </div>
-                    <div class="filter-sidebar d-none d-xl-flex">
-                        <div class="card rounded-0 w-100">
-                            <div class="card-body">
-                                <div class="align-items-center d-flex d-xl-none">
-                                    <h6 class="text-uppercase mb-0">Filter</h6>
-                                    <div class="btn-mobile-filter-close btn-close ms-auto cursor-pointer"></div>
-                                </div>
-                                <hr class="d-flex d-xl-none" />
-                                <div class="product-categories">
-                                    <h6 class="text-uppercase mb-3">Categories</h6>
-                                    <ul class="list-unstyled mb-0 categories-list">
-                                        @foreach($categories as $category)
-                                            <li>
-                                                <a wire:navigate href="{{$category->id}}">
-                                                    {{$category->title}}
-                                                    @if($category->products->count())
-                                                        <span class="float-end badge rounded-pill bg-primary">{{$category->products->count()}}</span>
-                                                    @endif
-                                                </a>
-                                            </li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                                <hr>
-                                <div class="price-range">
-                                    <h6 class="text-uppercase mb-3">Цена</h6>
-                                    <div wire:ignore  id="slider" class="mt-5 mb-3"></div>
-                                    <div class="d-flex align-items-center">
-                                        <button type="button"
-                                                onclick="sendPrice()"
-                                                class="btn btn-dark btn-sm text-uppercase rounded-0 font-13 fw-500">Применить</button>
-                                    </div>
-                                </div>
-                                <hr>
-                                <div class="size-range">
-                                    <h6 class="text-uppercase mb-3">Size</h6>
-                                    <ul class="list-unstyled mb-0 categories-list">
-                                        <li>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" value="" id="Small">
-                                                <label class="form-check-label" for="Small">Small</label>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" value="" id="Medium">
-                                                <label class="form-check-label" for="Medium">Medium</label>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" value="" id="Large">
-                                                <label class="form-check-label" for="Large">Large</label>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="checkbox" value="" id="ExtraLarge">
-                                                <label class="form-check-label" for="ExtraLarge">Extra Large</label>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-xl-9">
-                    <div class="product-wrapper">
-                        <div class="toolbox d-flex align-items-center mb-3 gap-2">
-                            <div class="d-flex flex-wrap flex-grow-1 gap-1">
-                                <div class="d-flex align-items-center flex-nowrap">
-                                    <p class="mb-0 font-13 text-nowrap" >Сортировать:</p>
-                                    <select class="form-select ms-3 rounded-0" wire:click="sort($event.target.value)">
-                                        <option value="created_at asc">По дате</option>
-                                        <option value="title asc" >Имя А-Я</option>
-                                        <option value="title desc" >Имя Я-А</option>
-                                        <option value="price asc" >От дешевых к дорогим</option>
-                                        <option value="price desc" >От дорогих к дешевым</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="product-grid">
-                            @if(isset($products))
-                                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-3">
-                                    @foreach($products as $product)
-                                       {{-- <x-product-item :product="$product" />--}}
-                                        <livewire:product.product-item :product="$product" :key="$product->id" />
-                                    @endforeach
-                                </div>
-                                <!--end row-->
-                            @else
-                                <h4>Товаров пока нет.</h4>
-                            @endif
-                        </div>
-                        <hr>
-                        @if($products)
-                            {{$products->links()}}
-                        @endif
+        </aside>
 
-                    </div>
-                </div>
+        <section>
+            <div class="toolbar">
+                <label>
+                    {{ __('Sort') }}
+                    <select wire:change="sort($event.target.value)">
+                        <option value="created_at asc">{{ __('For date') }}</option>
+                        <option value="{{ $locale === 'ru' ? 'title_ru' : 'title_ua' }} asc">{{ __('Name') }} А-Я</option>
+                        <option value="{{ $locale === 'ru' ? 'title_ru' : 'title_ua' }} desc">{{ __('Name') }} Я-А</option>
+                        <option value="price asc">{{ __('From cheap to expensive') }}</option>
+                        <option value="price desc">{{ __('From expensive to cheap') }}</option>
+                    </select>
+                </label>
             </div>
-            <!--end row-->
-        </div>
-    </section>
-    <!--end shop area-->
 
-</div>
+            @if(isset($products) && $products->count())
+                <div class="grid grid-3">
+                    @foreach($products as $product)
+                        <livewire:product.product-item :product="$product" :key="$product->id" />
+                    @endforeach
+                </div>
+                {{ $products->links() }}
+            @else
+                <div class="empty-state">{{ __('No products') }}</div>
+            @endif
+        </section>
+    </div>
+</main>
 
-<script src="{{asset('assets/plugins/nouislider/nouislider.min.js')}}" ></script>
+<script src="{{ asset('assets/plugins/nouislider/nouislider.min.js') }}"></script>
 <script>
     "use strict";
 
     var slider = document.getElementById('slider');
 
     noUiSlider.create(slider, {
-        start: [{{$min_price}}, {{$max_price}}],
+        start: [{{ $min_price }}, {{ $max_price }}],
         padding: [0, 0],
         step: 1,
         connect: true,
@@ -158,28 +99,13 @@
             }
         },
         range: {
-            'min':{{$min_price}},
-            'max':{{$max_price}}
+            'min': {{ $min_price }},
+            'max': {{ $max_price }}
         }
     });
 
     function sendPrice() {
         var sliderValue = slider.noUiSlider.get();
-
         window.Livewire.dispatch('priceRange', {range_price: sliderValue});
-
-        console.log("sliderValue: ", sliderValue);
     }
-
-
 </script>
-
-
-
-
-
-
-
-
-
-

@@ -144,7 +144,7 @@ class ProductsImport implements ToCollection, WithStartRow, WithMultipleSheets, 
                 );
 
                 /*product sizes*/
-                if(Str::contains($row[5], 'Размер:')){
+                if(Str::contains((string) $row[5], 'Размер:')){
                     $array_sizes_ids = $this->getSizes($row[5]);
                     foreach ($array_sizes_ids as $size_id){
 
@@ -239,7 +239,7 @@ class ProductsImport implements ToCollection, WithStartRow, WithMultipleSheets, 
                     ->where('created_at', '>', $start_time)
                     ->count();
 
-                $this->user->notify(
+                $this->user?->notify(
                     new SuccessNotification(
                         title: 'Импорт товаров завершен.',
                         icon: 'heroicon-o-document-arrow-down',

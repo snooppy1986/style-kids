@@ -16,10 +16,11 @@ class CartButtonPrimary extends Component
     #[Reactive]
     public  $skuId;
     #[Reactive]
-    public int $sizeValue;
+    public $sizeValue = null;
 
     public int $count=1;
     public array $productCart = [];
+    public bool $home = false;
 
 
     public function mount()    {
@@ -45,7 +46,7 @@ class CartButtonPrimary extends Component
 
     public function render()
     {
-        return view('livewire.cart.cart-button-primary');
+        return view('livewire.cart.cart-button-primary-home');
     }
 
 

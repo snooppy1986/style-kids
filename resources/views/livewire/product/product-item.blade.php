@@ -52,19 +52,22 @@
                         <div class="col-md-9">
                             @foreach($product->skus as $item)
                                 <span  wire:click="changeSku({{$item->id}})"
-                                       class="d-inline-block rounded-circle color-item {{$item->id == $sku->id ? 'border border-info border-2' : ''}}"
+                                       class="d-inline-block rounded-circle color-item {{$sku && $item->id == $sku->id ? 'border border-info border-2' : ''}}"
                                        style="background-color: {{$item->color}}"></span>
                             @endforeach
                         </div>
                     </div>
                     <hr>
                     {{--sizes line--}}
+                        @if($sizes && count($sizes))
                         <div class="mt-2 mb-2">
                             <x-sizes-row :product="$product" :sizes="$sizes" :activeSize="$activeSize"/>
                         </div>
                         <hr>
+                        @endif
                     {{--price line--}}
                         <div class="mt-2 mb-1 product-price">
+                             @if($sku)
                              @if($sku->discount_price)
                                  <span class="me-1 text-decoration-line-through">
                                      {{$sku->price}} &#8372
@@ -72,6 +75,7 @@
                                  <span class="fs-5">{{$sku->discount_price}} &#8372</span>
                              @else
                                  <span class="fs-5">{{$sku->price}} &#8372</span>
+                             @endif
                              @endif
                         </div>
                     {{--@foreach($colors as $key => $color)
@@ -96,11 +100,13 @@
                 </div>
                 <div class="product-action mt-2">
                     <div class="d-grid gap-2">
+                        @if($sku)
                         <livewire:cart.cart-button-primary :productId="$product->id"
                                                            :skuId="$sku->id"
-                                                           :sizeValue="$activeSize['size_value']"
+                                                           :sizeValue="$activeSize['size_value'] ?? null"
 
                         />
+                        @endif
                         @if($type=='product')
                             <livewire:modal.show-product-button wire:ignore  :id="$product->id"/>
                         @else

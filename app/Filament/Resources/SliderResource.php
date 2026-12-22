@@ -29,6 +29,7 @@ class SliderResource extends Resource
         return $form
             ->schema([
                 Forms\Components\FileUpload::make('image')
+                    ->disk('public')
                     ->directory('images/slider')
                     ->image()
                     ->imageResizeMode('cover')
@@ -62,7 +63,8 @@ class SliderResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\ImageColumn::make('image'),
+                Tables\Columns\ImageColumn::make('image')
+                    ->disk('public'),
                 Tables\Columns\TextColumn::make('product_slug')
                     ->label('Товар')
                     ->sortable(),

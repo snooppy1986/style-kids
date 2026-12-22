@@ -1,12 +1,11 @@
 <div wire:ignore>
     <select wire:change="area($event.target.value)"
-        class="form-control form-select  my-select"
-        style="border: 1px solid #ced4da;"
+        class="form-control form-select my-select"
         data-style="btn"
         data-live-search="true">
-        <option value="" >Выберите</option>
+        <option value="">{{ __('Select') }}</option>
         @foreach($areas as $area)
-            <option value="{{$area->Ref}}" :key="{{$area->Ref}}">{{$area->DescriptionRu}}</option>
+            <option value="{{ $area->Ref }}" :key="{{ $area->Ref }}">{{ $area->DescriptionRu }}</option>
         @endforeach
     </select>
 </div>

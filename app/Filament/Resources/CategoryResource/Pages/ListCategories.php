@@ -25,15 +25,37 @@ class ListCategories extends ListRecords
                 ->form([
                     FileUpload::make('attachment')
                         ->label('Файл')
+                        ->disk('public')
                         ->directory('tmp')
+                        ->required()
+                        ->acceptedFileTypes([
+                            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                            'application/vnd.ms-excel',
+                        ])
                 ])
                 ->action(function (array $data){
+                    $attachment = $data['attachment'] ?? null;
+                    if (is_array($attachment)) {
+                        $attachment = reset($attachment) ?: null;
+                    }
+
+                    $path = filled($attachment) ? public_path('storage/'.$attachment) : null;
+
+                    if (! $path || ! is_file($path)) {
+                        Notification::make()
+                            ->title('Файл импорта не найден.')
+                            ->danger()
+                            ->send();
+
+                        return;
+                    }
+
                     Notification::make()
                         ->title('Импорт категорий запущен.')
                         ->success()
                         ->send();
 
-                    Excel::queueImport(new CategoriesImport, public_path('storage/'.$data['attachment']));
+                    Excel::queueImport(new CategoriesImport, $path, null, \Maatwebsite\Excel\Excel::XLSX);
                 })
         ];
     }

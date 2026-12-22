@@ -2,16 +2,14 @@
 
 namespace App\Livewire\Modal;
 
+use App\Livewire\Concerns\ResolvesProductSize;
 use App\Models\Product;
-use App\Models\Size;
-use App\Models\SizeSku;
-use App\Models\Sku;
-use Illuminate\Support\Collection;
-use Livewire\Attributes\On;
 use LivewireUI\Modal\ModalComponent;
 
 class ShowProductModal extends ModalComponent
 {
+    use ResolvesProductSize;
+
     public Product $product;
     public  $sizes;
     public $sku;
@@ -22,12 +20,9 @@ class ShowProductModal extends ModalComponent
     public function mount(Product $product)
     {
         $this->product = $product;
-        $this->sku = $this->product->skus[0];
-        $this->sizes = $this->product->skus[0]->sizes;
-        $this->activeSize = [
-            'product_id' => $this->product->id,
-            'size_id' => $this->product->skus[0]->sizes[0]->size->id
-        ];
+        $this->product->loadMissing(['skus.sizes.size']);
+        $this->sku = $this->product->skus->first();
+        $this->syncSkuSizes($this->sku);
     }
 
     public function render()
@@ -60,12 +55,7 @@ class ShowProductModal extends ModalComponent
     public function changeSku($sku_id)
     {
         $this->sku = $this->product->skus()->where('id', '=', $sku_id)->first();
-        $this->sizes = $this->sku->sizes->load('size')->sortBy('size.value');
-        /*dd($this->sizes);*/
-        $this->activeSize = [
-            'product_id' => $this->product->id,
-            'size_id' => $this->sizes[0]->size->id
-        ];
+        $this->syncSkuSizes($this->sku);
     }
 
     public function changeSize($product_id, $size_id)
