@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Style Kids — прототип головної</title>
+  <link rel="icon" href="assets/images/favicon-32x32.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe8;
+      --paper: #fffdfb;
+      --ink: #241c16;
+      --muted: #74685d;
+      --line: #e6d9cb;
+      --accent: #d85a3c;
+      --accent-dark: #b8462c;
+      --sage: #3f5c4a;
+      --sand: #efe3d4;
+      --shadow: 0 20px 50px rgba(62, 42, 24, 0.1);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      font-family: Manrope, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(216, 90, 60, 0.08), transparent 28%),
+        radial-gradient(circle at top right, rgba(63, 92, 74, 0.08), transparent 24%),
+        var(--bg);
+      color: var(--ink);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button, input { font: inherit; }
+    .wrap { width: min(1200px, calc(100% - 32px)); margin: 0 auto; }
+
+    .topbar {
+      background: var(--sage);
+      color: #f6f1ea;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      text-align: center;
+      padding: 10px 16px;
+      line-height: 1.4;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(244, 239, 232, 0.88);
+      border-bottom: 1px solid rgba(230, 217, 203, 0.9);
+    }
+    .header-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 14px 0 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+    .brand-logo {
+      display: block;
+      height: 40px;
+      width: auto;
+    }
+    .brand-logo .face { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+    .brand-logo .eye { fill: var(--ink); }
+    .brand-logo .smile { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
+    .brand-logo .word { fill: var(--ink); }
+    .brand-logo .word-accent { fill: var(--accent); }
+    .brand-logo.light .face { stroke: #f4efe8; }
+    .brand-logo.light .eye { fill: #f4efe8; }
+    .brand-logo.light .smile { stroke: #f0a08c; }
+    .brand-logo.light .word { fill: #f4efe8; }
+    .brand-logo.light .word-accent { fill: #f0a08c; }
+    footer .brand-logo { height: 36px; margin-bottom: 12px; }
+    .search {
+      display: flex;
+      min-width: 0;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(62, 42, 24, 0.04);
+    }
+    .search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      padding: 13px 18px;
+      background: transparent;
+    }
+    .search button {
+      flex: 0 0 auto;
+      border: 0;
+      background: var(--ink);
+      color: white;
+      padding: 0 18px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .header-actions { display: flex; align-items: center; gap: 10px; position: relative; }
+    .panel-anchor { position: relative; }
+    .mini-panel {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: min(380px, calc(100vw - 24px));
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      display: none;
+      overflow: hidden;
+      z-index: 40;
+    }
+    .mini-panel.open { display: block; }
+    .mini-head, .mini-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 16px 12px;
+    }
+    .mini-head h3, .mini-foot strong { margin: 0; font-size: 16px; }
+    .mini-head span, .mini-empty { color: var(--muted); font-size: 13px; }
+    .mini-list { max-height: 320px; overflow: auto; padding: 0 10px 8px; }
+    .mini-item {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 6px;
+      border-top: 1px solid var(--line);
+    }
+    .mini-item img {
+      width: 64px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #efe6da;
+    }
+    .mini-item h4 {
+      margin: 0 0 4px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .mini-item p { margin: 0; color: var(--muted); font-size: 12px; }
+    .mini-item b { display: block; margin-top: 6px; font-size: 14px; }
+    .mini-tools { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sand);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .qty button, .mini-remove, .mini-add {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .qty button {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      font-weight: 700;
+    }
+    .mini-remove { color: var(--muted); font-size: 18px; line-height: 1; }
+    .mini-add {
+      background: var(--ink);
+      color: white;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mini-empty { padding: 28px 18px 32px; text-align: center; }
+    .mini-foot { border-top: 1px solid var(--line); padding-top: 14px; }
+    .mini-foot .btn { width: 100%; }
+    .mini-actions { display: grid; gap: 8px; padding: 0 16px 16px; }
+    .lang {
+      display: flex;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .lang button {
+      border: 0;
+      background: transparent;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .lang button.active { background: var(--ink); color: white; }
+    .icon-btn, .menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .menu-btn { display: none; }
+    .badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--accent);
+      color: white;
+      border-radius: 999px;
+      font-size: 11px;
+      min-width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      padding: 0 4px;
+    }
+    nav.cats {
+      display: flex;
+      gap: 8px;
+      overflow: auto;
+      padding: 0 0 14px;
+      scrollbar-width: none;
+    }
+    nav.cats::-webkit-scrollbar { display: none; }
+    nav.cats a, .chip {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    nav.cats a[data-lang-link] { display: none; }
+    nav.cats a:hover, .chip:hover, .chip.active { background: var(--sand); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 22px;
+      margin: 26px 0 18px;
+    }
+    .hero-copy, .hero-photo {
+      background: var(--paper);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero-copy {
+      padding: 46px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.02;
+      margin: 12px 0 16px;
+      letter-spacing: -0.05em;
+    }
+    .lead { color: var(--muted); font-size: 18px; max-width: 42ch; margin: 0; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 13px 20px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-ghost { background: var(--sand); color: var(--ink); }
+    .hero-photo { position: relative; min-height: 460px; background: #efe4d6; }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .45s ease;
+    }
+    .hero-photo img.active { opacity: 1; }
+    .hero-dots {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+    .hero-dots button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255,255,255,.55);
+      cursor: pointer;
+    }
+    .hero-dots button.active { background: white; width: 26px; border-radius: 999px; }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 8px 0 40px;
+    }
+    .benefit {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .benefit strong { display: block; margin-bottom: 4px; }
+    .benefit span { color: var(--muted); font-size: 14px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin: 8px 0 18px;
+    }
+    .section-head h2 { margin: 0; font-size: 30px; letter-spacing: -0.04em; }
+    .section-head a { color: var(--accent); font-weight: 700; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 46px;
+    }
+    .card {
+      background: var(--paper);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card.hidden { display: none; }
+    .photo {
+      aspect-ratio: 4/5;
+      background: #efe6da;
+      position: relative;
+      overflow: hidden;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .wish {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.92);
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .wish.active { color: var(--accent); }
+    .card-body { padding: 14px 14px 16px; }
+    .meta {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .card h3 {
+      margin: 6px 0 10px;
+      font-size: 16px;
+      line-height: 1.35;
+      min-height: 64px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .colors {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .colors span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px #d8cbbd;
+      cursor: pointer;
+      padding: 0;
+    }
+    .swatch.active { box-shadow: 0 0 0 2px var(--ink); }
+    .sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .sizes button {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .sizes button.active { background: var(--ink); color: white; border-color: var(--ink); }
+    .price { display: flex; gap: 8px; align-items: baseline; margin-bottom: 12px; }
+    .price b { font-size: 20px; }
+    .card .btn { width: 100%; background: var(--ink); color: white; }
+    .card .btn:hover { background: #3a2d24; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+    .cat-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 220px;
+      background: #e8dccb;
+    }
+    .cat-card img { width: 100%; height: 220px; object-fit: cover; }
+    .cat-card span {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(255,253,249,.94);
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-weight: 700;
+    }
+
+    footer {
+      background: #241c16;
+      color: #f4efe6;
+      padding: 46px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 24px;
+    }
+    footer p, footer a { color: #d8cfc4; }
+    footer h4 { margin: 0 0 12px; }
+    .copy {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: #b7ada2;
+      font-size: 13px;
+    }
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--ink);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 14px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: .2s ease;
+      z-index: 40;
+    }
+    .toast.show { opacity: 1; transform: none; }
+    .empty {
+      display: none;
+      margin: -20px 0 40px;
+      color: var(--muted);
+    }
+    .empty.show { display: block; }
+
+    @media (max-width: 980px) {
+      .hero, .benefits, .footer-grid { grid-template-columns: 1fr; }
+      .grid, .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .header-row {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+          "menu brand actions"
+          "search search search";
+        gap: 10px;
+      }
+      .menu-btn { display: grid; grid-area: menu; }
+      .brand { grid-area: brand; min-width: 0; }
+      .header-actions { grid-area: actions; }
+      .mini-panel { position: fixed; top: 118px; right: 12px; left: 12px; width: auto; }
+      .search { grid-area: search; width: 100%; }
+      .lang { display: none; }
+      nav.cats { display: none; }
+      nav.cats.open { display: flex; }
+      nav.cats a[data-lang-link] { display: inline-flex; }
+      .hero-photo { min-height: 360px; }
+    }
+    @media (max-width: 560px) {
+      .grid, .cat-grid { grid-template-columns: 1fr; }
+      .hero-copy { padding: 28px 22px; }
+      .brand-logo { height: 34px; }
+      .topbar { font-size: 12px; padding: 8px 12px; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: calc(100% - 20px); }
+      .header-row { gap: 8px; }
+      .icon-btn, .menu-btn { width: 40px; height: 40px; }
+      .search button { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" data-i18n="topbar">Безкоштовна доставка від 2000 грн · Нова пошта та Укрпошта</div>
+
+  <header>
+    <div class="wrap">
+      <div class="header-row">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню">☰</button>
+        <a class="brand" href="#top" aria-label="Style Kids">
+          <svg class="brand-logo" viewBox="0 0 176 40" role="img" aria-hidden="true">
+            <circle class="face" cx="18" cy="20" r="14.2"/>
+            <circle class="eye" cx="13.4" cy="16.6" r="1.9"/>
+            <circle class="eye" cx="22.6" cy="16.6" r="1.9"/>
+            <path class="smile" d="M12.2 23.4c2.2 2.8 9.4 2.8 11.6 0"/>
+            <text class="word" x="40" y="27" font-family="Manrope, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.8">style</text>
+            <text class="word-accent" x="102" y="27" font-family="Manrope, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.8">kids</text>
+          </svg>
+        </a>
+        <form class="search" id="searchForm">
+          <input id="searchInput" type="search" placeholder="Пошук товарів" data-i18n-placeholder="search" />
+          <button type="submit" data-i18n="find">Знайти</button>
+        </form>
+        <div class="header-actions">
+          <div class="lang">
+            <button type="button" class="active" data-lang="uk">UA</button>
+            <button type="button" data-lang="ru">RU</button>
+          </div>
+          <div class="panel-anchor">
+            <button class="icon-btn" id="wishBtn" type="button" aria-label="Обране" aria-expanded="false">♡<span class="badge" id="wishCount">0</span></button>
+            <div class="mini-panel" id="wishPanel"></div>
+          </div>
+          <div class="panel-anchor">
+            <button class="icon-btn" id="cartBtn" type="button" aria-label="Кошик" aria-expanded="false">👜<span class="badge" id="cartCount">0</span></button>
+            <div class="mini-panel" id="cartPanel"></div>
+          </div>
+        </div>
+      </div>
+      <nav class="cats" id="cats">
+        <a href="#top" data-filter="all" data-i18n="home">Головна</a>
+        <a href="#hits" data-filter="girls">Одяг для дівчаток</a>
+        <a href="#hits" data-filter="boys">Одяг для хлопчиків</a>
+        <a href="#hits" data-filter="shoes">Взуття</a>
+        <a href="#hits">Хіти</a>
+        <a href="#new">Новинки</a>
+        <a href="#top" data-lang-link="uk">UA</a>
+        <a href="#top" data-lang-link="ru">RU</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow" id="heroEyebrow">Нова колекція</div>
+        <h1 id="heroTitle">Одяг, у якому дітям зручно грати і вчитися</h1>
+        <p class="lead" id="heroLead">Джинси, костюми, шкільна форма і взуття з розмірами за віком. Доставка Новою поштою та Укрпоштою.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#hits" data-i18n="seeHits">Дивитися хіти</a>
+          <a class="btn btn-ghost" href="#new" data-i18n="seeNew">Новинки</a>
+        </div>
+      </div>
+      <div class="hero-photo" id="heroPhoto">
+        <img class="active" src="storage/images/slider/01MAEVZ8WRT78QZHEMXE30ZD6A.jpg" alt="Футболка для хлопчиків" />
+        <img src="storage/images/slider/01MAEW3DQZK9M50FQCTB1NH4KC.jpg" alt="Кросівки для дівчаток" />
+        <img src="storage/images/slider/01MAEW9C1QV1C29WDG12J5DDEZ.jpg" alt="Теплий костюм для дівчаток" />
+        <div class="hero-dots" id="heroDots"></div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div class="benefit"><strong data-i18n="benefit1t">Доставка і повернення</strong><span data-i18n="benefit1">Безкоштовна доставка при замовленні від 2000 грн</span></div>
+      <div class="benefit"><strong data-i18n="benefit2t">Гарантія повернення</strong><span data-i18n="benefit2">100% повернення грошей, якщо розмір не підійшов</span></div>
+      <div class="benefit"><strong data-i18n="benefit3t">Підтримка 24/7</strong><span data-i18n="benefit3">Допоможемо підібрати розмір і оформити замовлення</span></div>
+    </section>
+
+    <section id="hits">
+      <div class="section-head">
+        <h2 data-i18n="hits">Топ продажів</h2>
+        <a href="#hits" data-i18n="allProducts">Всі товари</a>
+      </div>
+      <div class="grid" id="hitsGrid"></div>
+      <p class="empty" id="emptyHits" data-i18n="empty">За цим запитом товарів немає</p>
+    </section>
+
+    <section id="new">
+      <div class="section-head">
+        <h2 data-i18n="news">Новинки</h2>
+        <a href="#new" data-i18n="allNews">Всі новинки</a>
+      </div>
+      <div class="grid" id="newGrid"></div>
+    </section>
+
+    <section id="cats-block">
+      <div class="section-head">
+        <h2 data-i18n="categories">Категорії</h2>
+        <a href="#cats-block" data-i18n="allCats">Всі категорії</a>
+      </div>
+      <div class="cat-grid">
+        <a class="cat-card" href="#hits" data-filter="boys"><img src="storage/images/categories/3415018662_bryuki-i-dzhinsy.jpg" alt="" /><span>Брюки і джинси для хлопчиків</span></a>
+        <a class="cat-card" href="#hits" data-filter="girls"><img src="storage/images/categories/3414991096_kofty-i-svitery.jpg" alt="" /><span>Кофти та светри для дівчаток</span></a>
+        <a class="cat-card" href="#hits" data-filter="girls"><img src="storage/images/categories/3414974507_platya-i-sarafany.jpg" alt="" /><span>Плаття та сарафани</span></a>
+        <a class="cat-card" href="#new" data-filter="shoes"><img src="storage/images/categories/3414947101_sportivnaya-obuv-dlya.jpg" alt="" /><span>Спортивне взуття для дівчаток</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <svg class="brand-logo light" viewBox="0 0 176 40" role="img" aria-label="Style Kids">
+          <circle class="face" cx="18" cy="20" r="14.2"/>
+          <circle class="eye" cx="13.4" cy="16.6" r="1.9"/>
+          <circle class="eye" cx="22.6" cy="16.6" r="1.9"/>
+          <path class="smile" d="M12.2 23.4c2.2 2.8 9.4 2.8 11.6 0"/>
+          <text class="word" x="40" y="27" font-family="Manrope, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.8">style</text>
+          <text class="word-accent" x="102" y="27" font-family="Manrope, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.8">kids</text>
+        </svg>
+        <p data-i18n="footerAbout">Дитячий одяг і взуття з доставкою по Україні. Допоможемо підібрати розмір за віком.</p>
+      </div>
+      <div>
+        <h4 data-i18n="buyers">Покупцям</h4>
+        <p data-i18n="delivery">Доставка: Нова пошта, Укрпошта</p>
+        <p data-i18n="returns">Обмін і повернення</p>
+        <p><a href="tel:+380671833275">+380 67 183 32 75</a></p>
+      </div>
+      <div>
+        <h4 data-i18n="catalog">Каталог</h4>
+        <p>Одяг для дівчаток</p>
+        <p>Одяг для хлопчиків</p>
+        <p>Взуття для дівчаток і хлопчиків</p>
+      </div>
+    </div>
+    <div class="wrap copy">© 2026 Style Kids. Прототип нової головної сторінки.</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const i18n = {
+      uk: {
+        topbar: "Безкоштовна доставка від 2000 грн · Нова пошта та Укрпошта",
+        search: "Пошук товарів",
+        find: "Знайти",
+        home: "Головна",
+        seeHits: "Дивитися хіти",
+        seeNew: "Новинки",
+        benefit1t: "Доставка і повернення",
+        benefit1: "Безкоштовна доставка при замовленні від 2000 грн",
+        benefit2t: "Гарантія повернення",
+        benefit2: "100% повернення грошей, якщо розмір не підійшов",
+        benefit3t: "Підтримка 24/7",
+        benefit3: "Допоможемо підібрати розмір і оформити замовлення",
+        hits: "Топ продажів",
+        allProducts: "Всі товари",
+        news: "Новинки",
+        allNews: "Всі новинки",
+        categories: "Категорії",
+        allCats: "Всі категорії",
+        empty: "За цим запитом товарів немає",
+        footerAbout: "Дитячий одяг і взуття з доставкою по Україні. Допоможемо підібрати розмір за віком.",
+        buyers: "Покупцям",
+        delivery: "Доставка: Нова пошта, Укрпошта",
+        returns: "Обмін і повернення",
+        catalog: "Каталог",
+        color: "Колір",
+        buy: "Купити",
+        added: "Додано в кошик",
+        wished: "Додано в обране",
+        unwished: "Прибрано з обраного",
+        pickSize: "Оберіть розмір",
+        cart: "Кошик",
+        wishlist: "Обране",
+        emptyCart: "Порожній кошик",
+        emptyWish: "Немає товарів в обраному",
+        inCart: "У кошику",
+        total: "Разом",
+        goCart: "Перейти до кошика",
+        size: "Розмір"
+      },
+      ru: {
+        topbar: "Бесплатная доставка от 2000 грн · Новая почта и Укрпочта",
+        search: "Поиск товаров",
+        find: "Найти",
+        home: "Главная",
+        seeHits: "Смотреть хиты",
+        seeNew: "Новинки",
+        benefit1t: "Доставка и возврат",
+        benefit1: "Бесплатная доставка при заказе от 2000 грн",
+        benefit2t: "Гарантия возврата",
+        benefit2: "100% возврат денег, если размер не подошёл",
+        benefit3t: "Поддержка 24/7",
+        benefit3: "Поможем выбрать размер и оформить заказ",
+        hits: "Топ продаж",
+        allProducts: "Все товары",
+        news: "Новинки",
+        allNews: "Все новинки",
+        categories: "Категории",
+        allCats: "Все категории",
+        empty: "По этому запросу товаров нет",
+        footerAbout: "Детская одежда и обувь с доставкой по Украине. Поможем подобрать размер по возрасту.",
+        buyers: "Покупателям",
+        delivery: "Доставка: Новая почта, Укрпочта",
+        returns: "Обмен и возврат",
+        catalog: "Каталог",
+        color: "Цвет",
+        buy: "Купить",
+        cart: "Корзина",
+        wishlist: "Избранное",
+        emptyCart: "Пустая корзина",
+        emptyWish: "Нет товаров в избранном",
+        inCart: "В корзине",
+        total: "Итого",
+        goCart: "Перейти в корзину",
+        size: "Размер",
+        added: "Добавлено в корзину",
+        wished: "Добавлено в избранное",
+        unwished: "Убрано из избранного",
+        pickSize: "Выберите размер"
+      }
+    };
+
+    const slides = {
+      uk: [
+        { eyebrow: "Для хлопчиків", title: "Стильна футболка на кожен день", lead: "Біла та синя моделі для віку 8–12 років. Легка тканина і вільний крій." },
+        { eyebrow: "Для дівчаток", title: "Демісезонні кросівки 21–26 розміру", lead: "М’які рожеві кросівки на липучках для прогулянок і садка." },
+        { eyebrow: "Тепла колекція", title: "Костюм з начосом для дівчаток", lead: "Комплект для 2 і 5 років: зручно вдома, на прогулянці і в дорозі." }
+      ],
+      ru: [
+        { eyebrow: "Для мальчиков", title: "Стильная футболка на каждый день", lead: "Белая и синяя модели для возраста 8–12 лет. Лёгкая ткань и свободный крой." },
+        { eyebrow: "Для девочек", title: "Демисезонные кроссовки 21–26 размера", lead: "Мягкие розовые кроссовки на липучках для прогулок и сада." },
+        { eyebrow: "Тёплая коллекция", title: "Костюм с начёсом для девочек", lead: "Комплект для 2 и 5 лет: удобно дома, на прогулке и в дороге." }
+      ]
+    };
+
+    const hits = [
+      { id: 1, group: "boys", cat: "Брюки і джинси", title: "Стильні джинси на гумці для хлопчиків 8-12 років блакитні", price: 520, img: "storage/images/products/4396298223_stilnye-dzhinsy-na.jpg", colors: ["rgb(8, 145, 178)"], sizes: ["8", "9", "10", "11", "12"] },
+      { id: 2, group: "boys", cat: "Брюки і джинси", title: "Стильні джинси для хлопчиків 8-12 років", price: 480, img: "storage/images/products/4403664894_stilnye-dzhinsy-dlya.jpg", colors: ["rgb(8, 145, 178)"], sizes: ["8", "9", "10", "11", "12"] },
+      { id: 3, group: "boys", cat: "Брюки і джинси", title: "Джинси на гумці для хлопчиків 13-17 років блакитні", price: 550, img: "storage/images/products/4437681290_dzhinsy-na-rezinke.jpg", colors: ["rgb(8, 145, 178)"], sizes: ["13", "14", "15", "16", "17"] },
+      { id: 4, group: "boys", cat: "Брюки і джинси", title: "Джинси на гумці для маленьких 3-7 років сірі", price: 450, img: "storage/images/products/4446331567_dzhinsy-na-rezinke.jpg", colors: ["rgb(75, 85, 99)"], sizes: ["3", "4", "5", "6", "7"] },
+      { id: 5, group: "boys", cat: "Шкільна форма", title: "Шкільні котонові штани для хлопчиків 6-13 років", price: 450, img: "storage/images/products/4789632279_shkolnye-kottonovye-bryuki.jpg", colors: ["rgb(37, 99, 235)"], sizes: ["6", "7", "8", "9", "10"] },
+      { id: 6, group: "boys", cat: "Кофти та светри", title: "Шкільна кофта на блискавці для хлопчиків 5-14 років синя", price: 520, img: "storage/images/products/4814099371_shkolnaya-kofta-na.jpg", colors: ["rgb(0, 0, 139)"], sizes: ["5", "6", "8", "10", "12"] },
+      { id: 7, group: "girls", cat: "Кофти та светри", title: "Стильна кофта TEDDY для дівчаток 5-8 років", price: 690, img: "storage/images/products/4926240117_stilnaya-kofta-teddy.jpg", colors: ["rgb(225, 29, 72)"], sizes: ["5", "6", "7", "8"] },
+      { id: 8, group: "girls", cat: "Кофти та светри", title: "Стильний бомбер TEDDY для дівчаток 6-14 років", price: 750, img: "storage/images/products/4928375307_stilnyj-bomber-teddy.jpg", colors: ["rgb(177, 161, 200)"], sizes: ["6", "8", "10", "12", "14"] }
+    ];
+
+    const news = [
+      { id: 9, group: "boys", cat: "Спортивний одяг", title: "Спортивний костюм для хлопчиків 9-16 років синій", price: 750, img: "storage/images/products/4897361123_spotivnyj-kostyum-dlya.jpg", colors: ["rgb(37, 99, 235)"], sizes: ["9", "10", "12", "14", "16"] },
+      { id: 10, group: "boys", cat: "Спортивний одяг", title: "Спортивний костюм NIKE для хлопчиків 10-14 років", price: 740, img: "storage/images/products/4897417856_sportivnyj-kostyum-nike.jpg", colors: ["rgb(75, 85, 99)"], sizes: ["10", "11", "12", "13", "14"] },
+      { id: 11, group: "boys", cat: "Спортивний одяг", title: "Теплий спортивний костюм STONE ISLAND 12-16 років", price: 1100, img: "storage/images/products/4948655117_trendovyj-teplyj-sportivnyj.jpg", colors: ["rgb(0, 0, 0)"], sizes: ["12", "13", "14", "15", "16"] },
+      { id: 12, group: "boys", cat: "Брюки і джинси", title: "Джинси МОМ на гумці з ременем унісекс 6-10 років", price: 530, img: "storage/images/products/4829308909_dzhinsy-mom-na.jpg", colors: ["rgb(37, 99, 235)"], sizes: ["6", "7", "8", "9", "10"] },
+      { id: 13, group: "shoes", cat: "Спортивне взуття", title: "Найніжніші демісезонні кросовочки для дівчаток 21-26 розміру рожеві", price: 345, img: "storage/images/products/3273557122_nezhnejshie-demisezonnye-krossovochki.jpg", colors: ["rgb(225, 203, 164)"], sizes: ["21", "22", "23", "24", "25", "26"] }
+    ];
+
+    let lang = "uk";
+    let cartItems = [
+      { id: 1, qty: 1, size: "8" },
+      { id: 7, qty: 1, size: "5" }
+    ];
+    let wished = new Set([7, 8]);
+    let slideIndex = 0;
+    let query = "";
+    let group = "all";
+
+    const hitsGrid = document.getElementById("hitsGrid");
+    const newGrid = document.getElementById("newGrid");
+    const toast = document.getElementById("toast");
+    const catalog = [...hits, ...news];
+
+    function t(key) { return i18n[lang][key]; }
+    function productById(id) { return catalog.find((item) => item.id === id); }
+    function cartCount() { return cartItems.reduce((sum, item) => sum + item.qty, 0); }
+    function cartTotal() {
+      return cartItems.reduce((sum, item) => sum + (productById(item.id)?.price || 0) * item.qty, 0);
+    }
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        el.placeholder = t(el.dataset.i18nPlaceholder);
+      });
+      document.querySelectorAll(".buy-btn").forEach((btn) => { btn.textContent = t("buy"); });
+      renderSlide();
+      renderPanels();
+    }
+
+    function cardTemplate(product) {
+      return `
+        <article class="card" data-id="${product.id}" data-group="${product.group}" data-title="${product.title.toLowerCase()}">
+          <div class="photo">
+            <img src="${product.img}" alt="${product.title}" />
+            <button class="wish" type="button" data-wish="${product.id}">♡</button>
+          </div>
+          <div class="card-body">
+            <div class="meta">${product.cat}</div>
+            <h3>${product.title}</h3>
+            <div class="colors">
+              <span data-i18n="color">${t("color")}</span>
+              <div class="swatches">
+                ${(product.colors || []).map((color, i) => `<button type="button" class="swatch${i === 0 ? " active" : ""}" style="background:${color}" aria-label="${t("color")}"></button>`).join("")}
+              </div>
+            </div>
+            <div class="sizes">
+              ${product.sizes.map((size, i) => `<button type="button" class="${i === 0 ? "active" : ""}" data-size="${size}">${size}</button>`).join("")}
+            </div>
+            <div class="price"><b>${product.price} ₴</b></div>
+            <button class="btn buy-btn" type="button" data-buy="${product.id}">${t("buy")}</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderProducts() {
+      hitsGrid.innerHTML = hits.map(cardTemplate).join("");
+      newGrid.innerHTML = news.map(cardTemplate).join("");
+      bindCards();
+      filterProducts();
+    }
+
+    function bindCards() {
+      document.querySelectorAll(".swatch").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.querySelectorAll(".swatch").forEach((item) => item.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+      document.querySelectorAll(".sizes button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btn.parentElement.querySelectorAll("button").forEach((item) => item.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+      document.querySelectorAll("[data-wish]").forEach((btn) => {
+        const id = Number(btn.dataset.wish);
+        btn.classList.toggle("active", wished.has(id));
+        btn.textContent = wished.has(id) ? "♥" : "♡";
+        btn.addEventListener("click", () => {
+          toggleWish(id);
+        });
+      });
+      document.querySelectorAll("[data-buy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".card");
+          const size = card.querySelector(".sizes button.active")?.dataset.size;
+          addToCart(Number(btn.dataset.buy), size);
+        });
+      });
+    }
+
+    function syncWishButtons() {
+      document.querySelectorAll("[data-wish]").forEach((btn) => {
+        const id = Number(btn.dataset.wish);
+        btn.classList.toggle("active", wished.has(id));
+        btn.textContent = wished.has(id) ? "♥" : "♡";
+      });
+      document.getElementById("wishCount").textContent = wished.size;
+      document.getElementById("cartCount").textContent = cartCount();
+    }
+
+    function toggleWish(id) {
+      if (wished.has(id)) {
+        wished.delete(id);
+        showToast(t("unwished"));
+      } else {
+        wished.add(id);
+        showToast(t("wished"));
+      }
+      syncWishButtons();
+      renderPanels();
+    }
+
+    function addToCart(id, size) {
+      const product = productById(id);
+      const chosenSize = size || product.sizes[0];
+      const existing = cartItems.find((item) => item.id === id && item.size === chosenSize);
+      if (existing) existing.qty += 1;
+      else cartItems.push({ id, qty: 1, size: chosenSize });
+      syncWishButtons();
+      renderPanels();
+      showToast(t("added"));
+    }
+
+    function closePanels() {
+      document.querySelectorAll(".mini-panel").forEach((panel) => panel.classList.remove("open"));
+      document.getElementById("wishBtn").setAttribute("aria-expanded", "false");
+      document.getElementById("cartBtn").setAttribute("aria-expanded", "false");
+    }
+
+    function togglePanel(name) {
+      const panel = document.getElementById(name === "wish" ? "wishPanel" : "cartPanel");
+      const btn = document.getElementById(name === "wish" ? "wishBtn" : "cartBtn");
+      const willOpen = !panel.classList.contains("open");
+      closePanels();
+      if (willOpen) {
+        renderPanels();
+        panel.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    }
+
+    function renderPanels() {
+      const wishPanel = document.getElementById("wishPanel");
+      const cartPanel = document.getElementById("cartPanel");
+      const wishItems = [...wished].map(productById).filter(Boolean);
+
+      wishPanel.innerHTML = `
+        <div class="mini-head">
+          <h3>${t("wishlist")}</h3>
+          <span>${wishItems.length}</span>
+        </div>
+        ${wishItems.length ? `<div class="mini-list">${wishItems.map((product) => `
+          <div class="mini-item">
+            <img src="${product.img}" alt="" />
+            <div>
+              <h4>${product.title}</h4>
+              <p>${t("color")}</p>
+              <b>${product.price} ₴</b>
+            </div>
+            <div class="mini-tools">
+              <button class="mini-remove" type="button" data-unwish="${product.id}" aria-label="${t("wishlist")}">×</button>
+              <button class="mini-add" type="button" data-wish-buy="${product.id}">${t("buy")}</button>
+            </div>
+          </div>`).join("")}</div>` : `<div class="mini-empty">${t("emptyWish")}</div>`}
+      `;
+
+      cartPanel.innerHTML = `
+        <div class="mini-head">
+          <h3>${t("cart")}</h3>
+          <span>${cartCount()} · ${t("inCart")}</span>
+        </div>
+        ${cartItems.length ? `<div class="mini-list">${cartItems.map((item, index) => {
+          const product = productById(item.id);
+          return `
+          <div class="mini-item">
+            <img src="${product.img}" alt="" />
+            <div>
+              <h4>${product.title}</h4>
+              <p>${t("size")}: ${item.size}</p>
+              <b>${product.price * item.qty} ₴</b>
+            </div>
+            <div class="mini-tools">
+              <button class="mini-remove" type="button" data-cart-remove="${index}" aria-label="${t("cart")}">×</button>
+              <div class="qty">
+                <button type="button" data-cart-minus="${index}">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-cart-plus="${index}">+</button>
+              </div>
+            </div>
+          </div>`;
+        }).join("")}</div>
+        <div class="mini-foot"><strong>${t("total")}</strong><strong>${cartTotal()} ₴</strong></div>
+        <div class="mini-actions"><button class="btn btn-primary" type="button">${t("goCart")}</button></div>` : `<div class="mini-empty">${t("emptyCart")}</div>`}
+      `;
+
+      wishPanel.querySelectorAll("[data-unwish]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleWish(Number(btn.dataset.unwish)));
+      });
+      wishPanel.querySelectorAll("[data-wish-buy]").forEach((btn) => {
+        btn.addEventListener("click", () => addToCart(Number(btn.dataset.wishBuy)));
+      });
+      cartPanel.querySelectorAll("[data-cart-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cartItems.splice(Number(btn.dataset.cartRemove), 1);
+          syncWishButtons();
+          renderPanels();
+        });
+      });
+      cartPanel.querySelectorAll("[data-cart-plus]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cartItems[Number(btn.dataset.cartPlus)].qty += 1;
+          syncWishButtons();
+          renderPanels();
+        });
+      });
+      cartPanel.querySelectorAll("[data-cart-minus]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = cartItems[Number(btn.dataset.cartMinus)];
+          item.qty -= 1;
+          if (item.qty < 1) cartItems.splice(Number(btn.dataset.cartMinus), 1);
+          syncWishButtons();
+          renderPanels();
+        });
+      });
+    }
+
+    function filterProducts() {
+      const cards = document.querySelectorAll(".card");
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchesQuery = !query || card.dataset.title.includes(query);
+        const matchesGroup = group === "all" || card.dataset.group === group;
+        const show = matchesQuery && matchesGroup;
+        card.classList.toggle("hidden", !show);
+        if (show) visible += 1;
+      });
+      document.getElementById("emptyHits").classList.toggle("show", visible === 0);
+    }
+
+    function renderSlide() {
+      const data = slides[lang][slideIndex];
+      document.getElementById("heroEyebrow").textContent = data.eyebrow;
+      document.getElementById("heroTitle").textContent = data.title;
+      document.getElementById("heroLead").textContent = data.lead;
+      document.querySelectorAll("#heroPhoto img").forEach((img, i) => img.classList.toggle("active", i === slideIndex));
+      document.querySelectorAll("#heroDots button").forEach((btn, i) => btn.classList.toggle("active", i === slideIndex));
+    }
+
+    function setupSlider() {
+      const dots = document.getElementById("heroDots");
+      dots.innerHTML = slides.uk.map((_, i) => `<button type="button" data-slide="${i}"></button>`).join("");
+      dots.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          slideIndex = Number(btn.dataset.slide);
+          renderSlide();
+        });
+      });
+      setInterval(() => {
+        slideIndex = (slideIndex + 1) % slides.uk.length;
+        renderSlide();
+      }, 5000);
+    }
+
+    document.getElementById("searchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      query = document.getElementById("searchInput").value.trim().toLowerCase();
+      filterProducts();
+      document.getElementById("hits").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      query = e.target.value.trim().toLowerCase();
+      filterProducts();
+    });
+
+    document.querySelectorAll("[data-filter]").forEach((el) => {
+      el.addEventListener("click", () => {
+        group = el.dataset.filter;
+        filterProducts();
+      });
+    });
+
+    function setLang(next) {
+      lang = next;
+      document.querySelectorAll("[data-lang]").forEach((item) => item.classList.toggle("active", item.dataset.lang === lang));
+      applyI18n();
+    }
+
+    document.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+    document.querySelectorAll("[data-lang-link]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        setLang(btn.dataset.langLink);
+      });
+    });
+
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("cats").classList.toggle("open");
+    });
+
+    document.getElementById("wishBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePanel("wish");
+    });
+    document.getElementById("cartBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      togglePanel("cart");
+    });
+    document.getElementById("wishPanel").addEventListener("click", (e) => e.stopPropagation());
+    document.getElementById("cartPanel").addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", closePanels);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePanels();
+    });
+
+    setupSlider();
+    renderProducts();
+    syncWishButtons();
+    applyI18n();
+
+    const openPanel = new URLSearchParams(location.search).get("panel");
+    if (openPanel === "wish" || openPanel === "cart") togglePanel(openPanel);
+  </script>
+</body>
+</html>

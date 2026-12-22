@@ -1,9 +1,8 @@
-<div class="d-flex align-items-center mt-3 gap-2">
-    {{--@dd($sku)--}}
-    @if(isset($sku->discount_price) && $sku->discount_price>0)
-        <h5 class="mb-0 text-decoration-line-through text-light-3">{{$sku->price}} &#8372</h5>
-        <h4 class="mb-0">{{$sku->discount_price}} &#8372</h4>
+<div class="price price-lg">
+    @if(isset($sku->discount_price) && $sku->discount_price > 0)
+        <s>{{ $sku->price }} ₴</s>
+        <b>{{ $sku->discount_price }} ₴</b>
     @else
-        <h4 class="mb-0">{{$sku->price}} &#8372</h4>
+        <b>{{ $sku->price }} ₴</b>
     @endif
 </div>

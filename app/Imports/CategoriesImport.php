@@ -56,7 +56,7 @@ class CategoriesImport implements ToCollection, WithStartRow, WithMultipleSheets
                     'parent_id' => $parent_id ? $parent_id->id : null,
                     'slug' => $slug,
                     'status' => 1,
-                    'thumbnail' => $thumbnail[0]['path']
+                    'thumbnail' => $thumbnail[0]['path'] ?? null
                 ]
             );
 
@@ -110,7 +110,7 @@ class CategoriesImport implements ToCollection, WithStartRow, WithMultipleSheets
                     ->where('created_at', '>', $start_time)
                     ->count();
 
-                $this->user->notify(
+                $this->user?->notify(
                     new SuccessNotification(
                         title: 'Импорт категорий завершен.',
                         icon: 'heroicon-o-document-arrow-down',

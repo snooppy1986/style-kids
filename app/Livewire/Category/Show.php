@@ -73,9 +73,9 @@ class Show extends Component
                 $products = $this->category
                     ->recursiveProducts()
                     ->where('active', '=', 1)
-                    ->with(['skus'=>function($query){
+                    ->with(['skus' => function($query){
                         $query->whereBetween('price', [$this->minPrice, $this->maxPrice]);
-                    }])
+                    }, 'skus.sizes.size', 'comments', 'categories'])
                     ->whereHas('skus', function ($query){
                         $query->whereBetween('price', [$this->minPrice, $this->maxPrice]);
                     })

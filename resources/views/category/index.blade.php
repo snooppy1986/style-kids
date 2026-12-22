@@ -1,34 +1,16 @@
-<x-app-layout xmlns:livewire="http://www.w3.org/1999/html">
-    <!--start page wrapper -->
-    <div class="page-wrapper">
-        <div class="page-content">
-            <!--start breadcrumb-->
-            <section class="py-3 border-bottom border-top d-none d-md-flex bg-light">
-                <div class="container">
-                    <div class="page-breadcrumb d-flex align-items-center">
-                        <h3 class="breadcrumb-title pe-3">Все категории</h3>
-                        <div class="ms-auto">
-                            {{\Diglactic\Breadcrumbs\Breadcrumbs::render('all_categories')}}
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <!--end breadcrumb-->
-            <!--start shop categories-->
-            <section class="py-4">
-                <div class="container">
-                    <div class="product-categories">
-                        <div class="row row-cols-1 row-cols-lg-4 g-4">
-                            @foreach($categories as $category)
-                                <x-category-card-item :category="$category"/>
-                            @endforeach
-                        </div>
-                        <!--end row-->
-                    </div>
-                </div>
-            </section>
-            <!--end shop categories-->
+<x-app-layout>
+    <main class="wrap page-main">
+        <div class="page-head">
+            <div>
+                <div class="eyebrow">{{ __('Catalog') }}</div>
+                <h1>{{ __('All categories') }}</h1>
+            </div>
+            <a class="chip" href="{{ route('product.index') }}">{{ __('All products') }}</a>
         </div>
-    </div>
-    <!--end page wrapper -->
+        <div class="cat-list">
+            @foreach($categories as $category)
+                <x-category-card-item :category="$category"/>
+            @endforeach
+        </div>
+    </main>
 </x-app-layout>

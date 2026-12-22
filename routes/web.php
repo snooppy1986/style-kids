@@ -17,6 +17,9 @@ Route::get('language/{locale}', function ($locale){
 
     return redirect()->back();
 });
+Route::get('/ping', function () {
+    return 'ok';
+});
 
 Route::get('/', [HomeController::class, 'index'])->name('main');
 
