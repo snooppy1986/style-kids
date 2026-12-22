@@ -20,3 +20,7 @@ yarn-error.log
 /.idea
 /.vscode
 /.zed
+/composer.phar
+/laravel
+/phpdocker/README.html
+/public/prototype.html
