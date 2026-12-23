@@ -9,6 +9,7 @@
 .env
 .env.backup
 .env.production
+/SERVER-ACCESS.md
 .phpactor.json
 .phpunit.result.cache
 Homestead.json
