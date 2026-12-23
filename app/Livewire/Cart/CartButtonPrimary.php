@@ -2,37 +2,37 @@
 
 namespace App\Livewire\Cart;
 
-use App\Models\Sku;
 use Illuminate\Support\Facades\Session;
-use JetBrains\PhpStorm\NoReturn;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Reactive;
 use Livewire\Component;
 
 class CartButtonPrimary extends Component
 {
-
     public int $productId;
+
     #[Reactive]
-    public  $skuId;
+    public $skuId;
+
     #[Reactive]
     public $sizeValue = null;
 
-    public int $count=1;
+    public int $count = 1;
+
     public array $productCart = [];
+
     public bool $home = false;
 
+    public function mount()
+    {
 
-    public function mount()    {
-
-        if(Session::has('p_c')){
+        if (Session::has('p_c')) {
             $session_data = Session::get('p_c');
             $this->productCart = $session_data;
         }
     }
 
-
-    public function addProductToCart($productId, $skuId, $sizeValue, $status=false)
+    public function addProductToCart($productId, $skuId, $sizeValue, $status = false)
     {
         $status ?
             $this->redirectRoute('cart.index', navigate: true) :
@@ -49,13 +49,12 @@ class CartButtonPrimary extends Component
         return view('livewire.cart.cart-button-primary-home');
     }
 
-
     #[On('updateButtonActive')]
     public function updateButtonActive()
     {
-        if(Session::has('p_c')){
+        if (Session::has('p_c')) {
             $this->productCart = Session::get('p_c');
-        }else{
+        } else {
             $this->productCart = [];
         }
 
@@ -66,6 +65,7 @@ class CartButtonPrimary extends Component
     {
         $this->count = $count;
     }
+
     #[On('getSize')]
     public function getSize($size_id)
     {

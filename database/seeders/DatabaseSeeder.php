@@ -8,7 +8,6 @@ use App\Models\Address;
 use App\Models\Attribute;
 use App\Models\AttributeOption;
 use App\Models\Category;
-use App\Models\Color;
 use App\Models\Comment;
 use App\Models\CompanyInfo;
 use App\Models\Customer;
@@ -48,11 +47,11 @@ class DatabaseSeeder extends Seeder
         Storage::makeDirectory('public/images/sliders');
 
         // Admin
-        $this->command->warn(PHP_EOL . 'Creating admin user...');
+        $this->command->warn(PHP_EOL.'Creating admin user...');
         $user = $this->withProgressBar(1, fn () => User::factory(1)->create([
             'name' => 'Admin',
             'email' => 'admin@admin.com',
-            'password' => '1111'
+            'password' => '1111',
         ]));
         $this->command->info('Admin user created.');
 
@@ -100,15 +99,15 @@ class DatabaseSeeder extends Seeder
             ->create());
         $this->command->info('Shop products created.');*/
 
-       /* $this->command->warn(PHP_EOL . 'Creating orders...');
-        $orders = $this->withProgressBar(1000, fn () => Order::factory(1)
-            ->sequence(fn ($sequence) => ['customer_id' => $customers->random(1)->first()->id])
-            ->has(
-                OrderProduct::factory()->count(rand(2, 5))
-                    ->state(fn (array $attributes, Order $order) => ['product_id' => $products->random(1)->first()->id]),
-                'order_products'
-            )
-            ->create());*/
+        /* $this->command->warn(PHP_EOL . 'Creating orders...');
+         $orders = $this->withProgressBar(1000, fn () => Order::factory(1)
+             ->sequence(fn ($sequence) => ['customer_id' => $customers->random(1)->first()->id])
+             ->has(
+                 OrderProduct::factory()->count(rand(2, 5))
+                     ->state(fn (array $attributes, Order $order) => ['product_id' => $products->random(1)->first()->id]),
+                 'order_products'
+             )
+             ->create());*/
 
         /*$this->command->warn(PHP_EOL . 'Creating shop slider option...');
             Slider::factory(6)->create();
@@ -126,28 +125,28 @@ class DatabaseSeeder extends Seeder
         }*/
         /*$this->command->info('Shop orders created.');*/
 
-       /* CompanyInfo::factory(1)->create();
-        DeliveryCompany::factory(2)->create();
+        /* CompanyInfo::factory(1)->create();
+         DeliveryCompany::factory(2)->create();
 
-        $attribute = Attribute::factory(2)
-            ->has(AttributeOption::factory(6))
-            ->create();
-        $attributeOptions = AttributeOption::factory(10)->create();
-        Category::factory(14)
-            ->has(
-                Product::factory(10)
-                    ->has(Comment::factory(4))
-                    ->has(ProductCharacteristics::factory(1))
-                    ->has(ProductGallery::factory(4))
-                    ->has(
-                        Sku::factory(3)
-                            ->hasAttached($attributeOptions)
-                    )
+         $attribute = Attribute::factory(2)
+             ->has(AttributeOption::factory(6))
+             ->create();
+         $attributeOptions = AttributeOption::factory(10)->create();
+         Category::factory(14)
+             ->has(
+                 Product::factory(10)
+                     ->has(Comment::factory(4))
+                     ->has(ProductCharacteristics::factory(1))
+                     ->has(ProductGallery::factory(4))
+                     ->has(
+                         Sku::factory(3)
+                             ->hasAttached($attributeOptions)
+                     )
 
-            )
-            ->create();
+             )
+             ->create();
 
-        Slider::factory(6)->create();*/
+         Slider::factory(6)->create();*/
     }
 
     protected function withProgressBar(int $amount, Closure $createCollectionOfOne): Collection
@@ -156,7 +155,7 @@ class DatabaseSeeder extends Seeder
 
         $progressBar->start();
 
-        $items = new Collection();
+        $items = new Collection;
 
         foreach (range(1, $amount) as $i) {
             $items = $items->merge(

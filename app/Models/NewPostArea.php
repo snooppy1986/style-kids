@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class NewPostArea extends Model
 {
     use HasFactory;
-    public $fillable =[
+
+    public $fillable = [
         'Ref',
         'AreasCenter',
         'DescriptionRu',
-        'Description'
+        'Description',
     ];
 }

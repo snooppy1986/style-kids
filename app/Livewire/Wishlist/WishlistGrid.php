@@ -4,17 +4,17 @@ namespace App\Livewire\Wishlist;
 
 use App\Models\Product;
 use App\Models\Wishlist;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Session;
 use Livewire\Component;
 
 class WishlistGrid extends Component
 {
     public $id;
+
     public $products = [];
+
     protected $listeners = [
-        'wishlist-delete-item' => 'delete'
+        'wishlist-delete-item' => 'delete',
     ];
 
     public function mount()
@@ -34,11 +34,11 @@ class WishlistGrid extends Component
             ->where('product_id', '=', $product_id)
             ->delete();*/
         /*update products list*/
-        $this->products = $this->products->filter(function ($value) use ($product_id){
+        $this->products = $this->products->filter(function ($value) use ($product_id) {
             return $value['id'] != $product_id;
         });
 
-        if(!$this->products->count()){
+        if (! $this->products->count()) {
             Session::forget('w_l');
         }
         $this->dispatch('wishlist-update');
@@ -47,7 +47,7 @@ class WishlistGrid extends Component
     public function render()
     {
         return view('livewire.wishlist.wishlist-grid', [
-            'products' => $this->products
+            'products' => $this->products,
         ]);
     }
 }

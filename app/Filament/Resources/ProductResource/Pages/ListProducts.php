@@ -3,17 +3,11 @@
 namespace App\Filament\Resources\ProductResource\Pages;
 
 use App\Filament\Resources\ProductResource;
-use App\Imports\CategoriesImport;
 use App\Imports\ProductsImport;
-use App\Jobs\ImportProducts;
-use App\Models\Product;
 use Filament\Actions;
 use Filament\Forms\Components\FileUpload;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
-use Illuminate\Support\Facades\Log;
-use Konnco\FilamentImport\Actions\ImportAction;
-use Konnco\FilamentImport\Actions\ImportField;
 use Maatwebsite\Excel\Facades\Excel;
 
 class ListProducts extends ListRecords
@@ -36,9 +30,9 @@ class ListProducts extends ListRecords
                         ->acceptedFileTypes([
                             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                             'application/vnd.ms-excel',
-                        ])
+                        ]),
                 ])
-                ->action(function (array $data){
+                ->action(function (array $data) {
                     $attachment = $data['attachment'] ?? null;
                     if (is_array($attachment)) {
                         $attachment = reset($attachment) ?: null;
@@ -61,8 +55,7 @@ class ListProducts extends ListRecords
                         ->send();
 
                     Excel::queueImport(new ProductsImport, $path, null, \Maatwebsite\Excel\Excel::XLSX);
-                })
-
+                }),
 
         ];
     }

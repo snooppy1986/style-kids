@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $composition
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|ProductCharacteristics newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProductCharacteristics newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProductCharacteristics query()
@@ -35,6 +36,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|ProductCharacteristics whereSeason($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProductCharacteristics whereState($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProductCharacteristics whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class ProductCharacteristics extends Model
@@ -42,9 +44,9 @@ class ProductCharacteristics extends Model
     use HasFactory;
 
     protected $fillable = [
-        "title_ru",
-        "unit",
-        "value_ru",
-        "value_ua",
+        'title_ru',
+        'unit',
+        'value_ru',
+        'value_ua',
     ];
 }

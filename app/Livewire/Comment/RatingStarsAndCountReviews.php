@@ -7,8 +7,11 @@ use Livewire\Component;
 class RatingStarsAndCountReviews extends Component
 {
     public object $comments;
-    public bool $margin=false;
-    public bool $showCountReviews=false;
+
+    public bool $margin = false;
+
+    public bool $showCountReviews = false;
+
     public int $rating;
 
     public function mount()

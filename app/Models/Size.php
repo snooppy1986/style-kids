@@ -10,6 +10,6 @@ class Size extends Model
     use HasFactory;
 
     protected $fillable = [
-        'value'
+        'value',
     ];
 }

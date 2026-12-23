@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class DeliveryCompany extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'name',
         'api_key',
         'image',
-        'status'
+        'status',
     ];
 }

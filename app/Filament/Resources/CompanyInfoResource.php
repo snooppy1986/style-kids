@@ -3,17 +3,12 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\CompanyInfoResource\Pages;
-use App\Filament\Resources\CompanyInfoResource\RelationManagers;
 use App\Models\CompanyInfo;
-use App\Models\Phone;
 use Filament\Forms;
 use Filament\Forms\Form;
-use Filament\Forms\Get;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class CompanyInfoResource extends Resource
@@ -23,16 +18,19 @@ class CompanyInfoResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-information-circle';
 
     protected static ?string $navigationGroup = 'Контент';
-    protected static ?string $navigationLabel='Информация о компании';
+
+    protected static ?string $navigationLabel = 'Информация о компании';
+
     protected static ?string $modelLabel = 'информацию о компании';
 
     protected static ?int $navigationSort = 5;
+
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Forms\Components\Card::make()->schema(array(
-                    Forms\Components\Grid::make()->schema(array(
+                Forms\Components\Card::make()->schema([
+                    Forms\Components\Grid::make()->schema([
                         Forms\Components\TextInput::make('company_name')
                             ->label('Назавание')
                             ->maxLength(255),
@@ -40,7 +38,7 @@ class CompanyInfoResource extends Resource
                         Forms\Components\TextInput::make('email')
                             ->email()
                             ->maxLength(255),
-                    )),
+                    ]),
 
                     Forms\Components\Repeater::make('phones')
                         ->label('Телефоны')
@@ -48,7 +46,7 @@ class CompanyInfoResource extends Resource
                         ->schema([
                             Forms\Components\TextInput::make('value')
                                 /*->label('Телефон')*/
-                                ->hiddenLabel()
+                                ->hiddenLabel(),
                         ])
                         ->cloneable()
                         ->grid(4),
@@ -72,12 +70,12 @@ class CompanyInfoResource extends Resource
                             return (string) str('logo-icon.'.$ext);
                         })
                         ->label('Логотип'),
-                   /* Forms\Components\Toggle::make('active')
+                    /* Forms\Components\Toggle::make('active')
                         ->label('Статус')
                         ->afterStateUpdated(function ($record){
                             return self::actionWithStatus($record->id);
                         })*/
-                )),
+                ]),
 
             ]);
     }
@@ -91,18 +89,19 @@ class CompanyInfoResource extends Resource
                     ->searchable(),
                 Tables\Columns\ToggleColumn::make('active')
                     ->label('Статус')
-                    ->afterStateUpdated(function ($record){
+                    ->afterStateUpdated(function ($record) {
                         return self::actionWithStatus($record->id);
                     }),
                 Tables\Columns\TextColumn::make('phones')
                     ->label('Телефон')
                     ->searchable()
                     ->html()
-                    ->getStateUsing(function (CompanyInfo $record){
+                    ->getStateUsing(function (CompanyInfo $record) {
                         $phones_line = '';
-                        foreach ($record->phones as $phone){
+                        foreach ($record->phones as $phone) {
                             $phones_line .= $phone->value.'<br>';
                         }
+
                         return $phones_line;
                     }),
                 Tables\Columns\TextColumn::make('email')
@@ -115,7 +114,6 @@ class CompanyInfoResource extends Resource
                     ->searchable(),
 
             ])
-
 
             ->filters([
                 //
@@ -142,9 +140,9 @@ class CompanyInfoResource extends Resource
     {
         $companiesInfo = CompanyInfo::query()->where('id', '!=', $id)->get();
 
-        if(!$companiesInfo->isEmpty()){
+        if (! $companiesInfo->isEmpty()) {
             $companiesInfo->toQuery()->update([
-                'active' => 0
+                'active' => 0,
             ]);
         }
     }

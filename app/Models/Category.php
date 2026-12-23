@@ -2,15 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
-use mysql_xdevapi\Collection;
-use PhpParser\Node\Expr\Array_;
-use RecursiveRelationships\Traits\HasRecursiveRelationships;
 
 /**
  * App\Models\Category
@@ -26,6 +22,7 @@ use RecursiveRelationships\Traits\HasRecursiveRelationships;
  * @property-read int|null $children_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Product> $products
  * @property-read int|null $products_count
+ *
  * @method static \Database\Factories\CategoryFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder|Category newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Category newQuery()
@@ -37,12 +34,14 @@ use RecursiveRelationships\Traits\HasRecursiveRelationships;
  * @method static \Illuminate\Database\Eloquent\Builder|Category whereThumbnail($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Category whereTitle($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Category whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class Category extends Model
 {
     use HasFactory;
     use \Staudenmeir\LaravelAdjacencyList\Eloquent\HasRecursiveRelationships;
+
     protected $fillable = [
         'group_number',
         'title_ru',
@@ -54,7 +53,7 @@ class Category extends Model
         'canonical_url',
         'seo_title',
         'keywords',
-        'description'
+        'description',
     ];
 
     public function products(): BelongsToMany
@@ -71,23 +70,27 @@ class Category extends Model
     {
         return $this->children()->with('allChildren', 'products');
     }
+
     public function recursiveProducts()
     {
         return $this->belongsToManyOfDescendantsAndSelf(Product::class);
     }
+
     public function shortTitle(): string
     {
         return Str::words(session()->get('locale') == 'ua' || session()->get('locale') == null ? $this->title_ua : $this->title_ru, 2);
     }
+
     public function getThumbnail()
     {
         if (! $this->thumbnail) {
             return '';
         }
 
-        if(str_starts_with($this->thumbnail, 'http')){
+        if (str_starts_with($this->thumbnail, 'http')) {
             return $this->thumbnail;
         }
+
         return 'storage/'.$this->thumbnail;
     }
 }

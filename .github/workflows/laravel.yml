@@ -60,6 +60,9 @@ jobs:
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress --optimize-autoloader
 
+      - name: Check code style
+        run: ./vendor/bin/pint --test
+
       - name: Install NPM dependencies
         run: npm ci
 

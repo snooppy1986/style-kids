@@ -11,11 +11,16 @@ class ShowProductModal extends ModalComponent
     use ResolvesProductSize;
 
     public Product $product;
-    public  $sizes;
+
+    public $sizes;
+
     public $sku;
+
     public $activeSize;
+
     public $colors;
-    public $key=0;
+
+    public $key = 0;
 
     public function mount(Product $product)
     {
@@ -27,12 +32,12 @@ class ShowProductModal extends ModalComponent
 
     public function render()
     {
-        return view('livewire.modal.show-product-modal', ['product'=>$this->product]);
+        return view('livewire.modal.show-product-modal', ['product' => $this->product]);
     }
 
-    public function getSizes($size_id=null)
+    public function getSizes($size_id = null)
     {
-        if ($size_id){
+        if ($size_id) {
             $skusIds = $this->product
                 ->skus
                 ->pluck('sizes', 'color')
@@ -62,7 +67,7 @@ class ShowProductModal extends ModalComponent
     {
         $this->activeSize = [
             'product_id' => $product_id,
-            'size_id' => $size_id
+            'size_id' => $size_id,
         ];
         /*dd($product_id, $size_id);*/
     }

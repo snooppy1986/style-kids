@@ -3,11 +3,11 @@
 namespace App\Listeners;
 
 use App\Events\JobImportProductsCompleted;
-use App\Notifications\SuccessNotification;
 use Filament\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+
 /*use Illuminate\Support\Facades\Notification;*/
 
 class JobImportProductsCompletedListener implements ShouldQueue

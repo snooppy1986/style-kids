@@ -9,9 +9,9 @@ class Color extends Model
 {
     use HasFactory;
 
-    protected  $fillable = [
+    protected $fillable = [
         'title',
         'slug',
-        'color'
+        'color',
     ];
 }

@@ -25,7 +25,7 @@ class CommentRequest extends FormRequest
             'name' => 'required|string|min:2|max:256',
             'email' => 'email|nullable',
             'rating' => 'integer|nullable',
-            'body' => 'nullable|max:4096'
+            'body' => 'nullable|max:4096',
         ];
     }
 }

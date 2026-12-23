@@ -9,21 +9,19 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Concerns\ToCollection;
-use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithBatchInserts;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 use Maatwebsite\Excel\Concerns\WithStartRow;
-use Maatwebsite\Excel\Concerns\WithUpserts;
-use Maatwebsite\Excel\Concerns\WithValidation;
 use Maatwebsite\Excel\Events\AfterImport;
 
-class CategoriesImport implements ToCollection, WithStartRow, WithMultipleSheets, WithChunkReading, WithBatchInserts, ShouldQueue, WithEvents
+class CategoriesImport implements ShouldQueue, ToCollection, WithBatchInserts, WithChunkReading, WithEvents, WithMultipleSheets, WithStartRow
 {
     use FileProcessing;
 
     protected $user;
+
     protected $startTime;
 
     public function __construct()
@@ -31,15 +29,14 @@ class CategoriesImport implements ToCollection, WithStartRow, WithMultipleSheets
         $this->user = \Auth::user();
         $this->startTime = date(format: 'Y-m-d H:i:s');
     }
-    /**
-    * @param array $row
-    *
-    * @return \Illuminate\Database\Eloquent\Model|null
-    */
 
+    /**
+     * @param  array  $row
+     * @return \Illuminate\Database\Eloquent\Model|null
+     */
     public function collection(Collection $rows)
     {
-        foreach ($rows as $row){
+        foreach ($rows as $row) {
             $parent_id = self::getParent($row[4]);
             $slug = Str::slug($row[1]);
             $thumbnail = self::getThumbnail($row[14]);
@@ -47,7 +44,7 @@ class CategoriesImport implements ToCollection, WithStartRow, WithMultipleSheets
 
             Category::updateOrCreate(
                 [
-                    'group_number' => $row[0]
+                    'group_number' => $row[0],
                 ],
                 [
                     'group_number' => $row[0],
@@ -56,7 +53,7 @@ class CategoriesImport implements ToCollection, WithStartRow, WithMultipleSheets
                     'parent_id' => $parent_id ? $parent_id->id : null,
                     'slug' => $slug,
                     'status' => 1,
-                    'thumbnail' => $thumbnail[0]['path'] ?? null
+                    'thumbnail' => $thumbnail[0]['path'] ?? null,
                 ]
             );
 
@@ -78,16 +75,12 @@ class CategoriesImport implements ToCollection, WithStartRow, WithMultipleSheets
         return 2;
     }
 
-    public function rules(): array
-    {
-
-    }
-
+    public function rules(): array {}
 
     public function sheets(): array
     {
         return [
-            1 => $this
+            1 => $this,
         ];
     }
 
@@ -104,7 +97,7 @@ class CategoriesImport implements ToCollection, WithStartRow, WithMultipleSheets
     public function registerEvents(): array
     {
         return [
-            AfterImport::class => function(AfterImport $event){
+            AfterImport::class => function (AfterImport $event) {
                 $start_time = $event->getConcernable()->startTime;
                 $new_count = Category::query()
                     ->where('created_at', '>', $start_time)
@@ -119,7 +112,7 @@ class CategoriesImport implements ToCollection, WithStartRow, WithMultipleSheets
                         /*model: new Category()*/
                     )
                 );
-            }
+            },
         ];
     }
 }

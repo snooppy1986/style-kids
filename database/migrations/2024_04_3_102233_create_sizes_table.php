@@ -1,7 +1,5 @@
 <?php
 
-use App\Models\Color;
-use App\Models\Product;
 use App\Models\Size;
 use App\Models\Sku;
 use Illuminate\Database\Migrations\Migration;
@@ -21,15 +19,15 @@ return new class extends Migration
             $table->timestamps();
         });
 
-       /* Schema::create('size_sku', function (Blueprint $table) {
-            $table->id();
-            $table->foreignIdFor(Size::class)
-                ->constrained()
-                ->cascadeOnDelete();
-            $table->foreignIdFor(Sku::class)
-                ->constrained()
-                ->cascadeOnDelete();
-        });*/
+        /* Schema::create('size_sku', function (Blueprint $table) {
+             $table->id();
+             $table->foreignIdFor(Size::class)
+                 ->constrained()
+                 ->cascadeOnDelete();
+             $table->foreignIdFor(Sku::class)
+                 ->constrained()
+                 ->cascadeOnDelete();
+         });*/
     }
 
     /**

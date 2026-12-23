@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\OrderResource\Pages;
 
-use App\Enums\OrderStatus;
 use App\Filament\Resources\OrderResource;
 use App\Filament\Resources\OrderResource\Widgets\OrderStats;
 use Filament\Actions;
@@ -38,7 +37,7 @@ class ManageOrders extends ManageRecords
     protected function getHeaderWidgets(): array
     {
         return [
-            OrderStats::class
+            OrderStats::class,
         ];
     }
 }

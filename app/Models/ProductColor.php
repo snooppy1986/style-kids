@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $code
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|ProductColor newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProductColor newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProductColor query()
@@ -23,6 +24,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|ProductColor whereProductId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProductColor whereTitle($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProductColor whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class ProductColor extends Model

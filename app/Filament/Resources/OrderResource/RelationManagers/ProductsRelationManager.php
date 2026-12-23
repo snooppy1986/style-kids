@@ -2,28 +2,25 @@
 
 namespace App\Filament\Resources\OrderResource\RelationManagers;
 
-use App\Enums\PrimaryColor;
 use App\Models\Product;
 use App\Models\Size;
 use App\Models\Sku;
-use Filament\Actions\EditAction;
 use Filament\Forms;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
 use Filament\Resources\RelationManagers\RelationManager;
-use Filament\Support\Colors\Color;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\HtmlString;
 
 class ProductsRelationManager extends RelationManager
 {
     protected static string $relationship = 'order_products';
+
     public int $count = 1;
+
     public function form(Form $form): Form
     {
         return $form
@@ -32,8 +29,8 @@ class ProductsRelationManager extends RelationManager
                     ->schema([
                         Select::make('product_id')
                             ->label('Список товаров')
-                            ->helperText(function ($operation){
-                                if($operation == 'create'){
+                            ->helperText(function ($operation) {
+                                if ($operation == 'create') {
                                     return new HtmlString('<span class="text-primary-500">Нужно выбрать товар.</span>');
                                 }
                             })
@@ -43,16 +40,16 @@ class ProductsRelationManager extends RelationManager
                         Select::make('sku_id')
                             ->label('Список модификаций товара')
                             ->selectablePlaceholder(true)
-                            ->helperText( function ($operation){
-                                if($operation == 'create'){
+                            ->helperText(function ($operation) {
+                                if ($operation == 'create') {
                                     return new HtmlString('<span class="text-primary-500">Нужно выбрать модификацию товара.</span>');
                                 }
                             })
                             ->options(
-                                function (Get $get){
-                                    if($get('product_id')){
+                                function (Get $get) {
+                                    if ($get('product_id')) {
                                         return Product::query()
-                                            ->with('skus' )
+                                            ->with('skus')
                                             ->where('id', $get('product_id'))
                                             ->first()
                                             ->skus
@@ -65,7 +62,7 @@ class ProductsRelationManager extends RelationManager
                             ->required()
                             ->live()
                             ->afterStateUpdated(
-                                function(Set $set, $state){
+                                function (Set $set, $state) {
                                     $sku = Sku::query()
                                         ->where('code', $state)
                                         ->first();
@@ -74,7 +71,7 @@ class ProductsRelationManager extends RelationManager
                                     $set('unit_price', $sku->discount_price ?? $sku->price);
 
                                 }
-                             ),
+                            ),
 
                         Forms\Components\ColorPicker::make('color')
                             ->label('Цвет'),
@@ -94,27 +91,27 @@ class ProductsRelationManager extends RelationManager
                             ->label('Размер')
                             ->selectablePlaceholder(true)
                             ->options(
-                                function(Get $get){
-                                    if($get('sku_id')){
+                                function (Get $get) {
+                                    if ($get('sku_id')) {
                                         $sku = Sku::query()
                                             ->with('sizes')
                                             ->where('code', $get('sku_id'))
                                             ->first();
 
-                                        if($sku && $sku->sizes){
+                                        if ($sku && $sku->sizes) {
                                             return $sku->sizes->pluck('size', 'id');
                                         }
                                     }
                                 }
                             )
-                            ->helperText( function ($operation){
-                                if($operation == 'create'){
+                            ->helperText(function ($operation) {
+                                if ($operation == 'create') {
                                     return new HtmlString('<span class="text-primary-500">Нужно выбрать размер товара.</span>');
                                 }
                             })
-                            ->required()
+                            ->required(),
 
-                    ])
+                    ]),
 
             ]);
     }

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -11,7 +10,7 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index($type=null)
+    public function index($type = null)
     {
         return view('product.index', compact('type'));
     }
@@ -35,7 +34,7 @@ class ProductController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $slug, string $color='')
+    public function show(string $slug, string $color = '')
     {
         $locale = session()->get('locale');
 

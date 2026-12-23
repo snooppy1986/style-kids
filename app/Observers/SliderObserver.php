@@ -12,8 +12,8 @@ class SliderObserver
      */
     public function saved(Slider $slider): void
     {
-        if($slider->isDirty('image')){
-            if($slider->getOriginal('image')){
+        if ($slider->isDirty('image')) {
+            if ($slider->getOriginal('image')) {
                 Storage::disk('public')->delete($slider->getOriginal('image'));
             }
 
@@ -25,7 +25,7 @@ class SliderObserver
      */
     public function deleted(Slider $slider): void
     {
-        if(!is_null($slider->image)){
+        if (! is_null($slider->image)) {
             Storage::disk('public')->delete($slider->image);
         }
     }

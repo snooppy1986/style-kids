@@ -1,9 +1,9 @@
 <?php
+
 namespace App\Traits;
 
 use App\Models\Size;
 use Illuminate\Support\Str;
-use function League\Uri\Idna\cases;
 
 trait ProductImportGetSpecialValues
 {
@@ -13,6 +13,7 @@ trait ProductImportGetSpecialValues
         $str = Str::before($subStr, '<br />');
         preg_match_all('!\d+!', $str, $array_sizes);
         $sizesIds = self::createSizes($array_sizes[0]);
+
         /*dd($array_sizes);*/
         return $sizesIds;
     }
@@ -20,11 +21,11 @@ trait ProductImportGetSpecialValues
     protected function createSizes(array $sizes): array
     {
         $ids = [];
-        foreach ($sizes as $size){
+        foreach ($sizes as $size) {
             $size = Size::query()->updateOrCreate(
                 ['value' => $size],
                 [
-                    'value' => $size
+                    'value' => $size,
                 ]
             );
             $ids[] = $size->id;
@@ -32,5 +33,4 @@ trait ProductImportGetSpecialValues
 
         return $ids;
     }
-
 }

@@ -12,8 +12,8 @@ class ProductGalleryObserver
      */
     public function saved(ProductGallery $gallery): void
     {
-        if($gallery->isDirty('image')){
-            if($gallery->getOriginal('image')){
+        if ($gallery->isDirty('image')) {
+            if ($gallery->getOriginal('image')) {
                 Storage::disk('public')->delete($gallery->getOriginal('image'));
             }
 
@@ -25,7 +25,7 @@ class ProductGalleryObserver
      */
     public function deleted(ProductGallery $gallery): void
     {
-        if(!is_null($gallery->image)){
+        if (! is_null($gallery->image)) {
             Storage::disk('public')->delete($gallery->image);
         }
     }

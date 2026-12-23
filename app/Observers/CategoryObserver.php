@@ -12,24 +12,21 @@ class CategoryObserver
      */
     public function saved(Category $category): void
     {
-        if($category->isDirty('thumbnail')){
-            if($category->getOriginal('thumbnail')){
+        if ($category->isDirty('thumbnail')) {
+            if ($category->getOriginal('thumbnail')) {
                 Storage::disk('public')->delete($category->getOriginal('thumbnail'));
             }
 
         }
     }
 
-
     /**
      * Handle the Category "deleted" event.
      */
     public function deleted(Category $category): void
     {
-        if(!is_null($category->thumbnail)){
+        if (! is_null($category->thumbnail)) {
             Storage::disk('public')->delete($category->thumbnail);
         }
     }
-
-
 }

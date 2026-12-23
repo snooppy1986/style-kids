@@ -7,9 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-use Illuminate\Testing\Fluent\Concerns\Has;
 
 /**
  * App\Models\Product
@@ -33,6 +31,7 @@ use Illuminate\Testing\Fluent\Concerns\Has;
  * @property-read int|null $comments_count
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\ProductSize> $sizes
  * @property-read int|null $sizes_count
+ *
  * @method static \Database\Factories\ProductFactory factory($count = null, $state = [])
  * @method static \Illuminate\Database\Eloquent\Builder|Product newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Product newQuery()
@@ -47,11 +46,13 @@ use Illuminate\Testing\Fluent\Concerns\Has;
  * @method static \Illuminate\Database\Eloquent\Builder|Product whereThumbnail($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Product whereTitle($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Product whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class Product extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'code',
         'title_ru',
@@ -70,7 +71,7 @@ class Product extends Model
         'keywords_ru',
         'keywords_ua',
         'description_ru',
-        'description_ua'
+        'description_ua',
     ];
 
     public function categories(): BelongsToMany
@@ -83,15 +84,15 @@ class Product extends Model
         return $this->hasMany(ProductCharacteristics::class);
     }
 
-   /* public function colors(): HasMany
-    {
-        return $this->hasMany(ProductColor::class);
-    }
+    /* public function colors(): HasMany
+     {
+         return $this->hasMany(ProductColor::class);
+     }
 
-    public function sizes(): HasMany
-    {
-        return $this->hasMany(ProductSize::class);
-    }*/
+     public function sizes(): HasMany
+     {
+         return $this->hasMany(ProductSize::class);
+     }*/
 
     public function comments(): HasMany
     {
@@ -136,7 +137,7 @@ class Product extends Model
             return '';
         }
 
-        if(str_starts_with($this->thumbnail, 'http')){
+        if (str_starts_with($this->thumbnail, 'http')) {
             return $this->thumbnail;
         }
 

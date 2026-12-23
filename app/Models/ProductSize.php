@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $product_id
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|ProductSize newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProductSize newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|ProductSize query()
@@ -21,6 +22,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|ProductSize whereProductId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProductSize whereSize($value)
  * @method static \Illuminate\Database\Eloquent\Builder|ProductSize whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class ProductSize extends Model

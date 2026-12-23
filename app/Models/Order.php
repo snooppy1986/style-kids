@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Order extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'customer_id',
         'number',
@@ -21,12 +22,13 @@ class Order extends Model
         'currency',
         'shipping_price',
         'shipping_method',
-        'notes'
+        'notes',
     ];
 
     protected $casts = [
-        'status' => OrderStatus::class
+        'status' => OrderStatus::class,
     ];
+
     /** @return BelongsTo<Customer,self> */
     public function customer(): BelongsTo
     {
@@ -37,10 +39,12 @@ class Order extends Model
     {
         return $this->hasOne(OrderDelivery::class);
     }
+
     public function order_products(): HasMany
     {
         return $this->hasMany(OrderProduct::class);
     }
+
     public function products(): BelongsToMany
     {
         return $this->belongsToMany(Product::class, 'order_products');

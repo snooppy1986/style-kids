@@ -1,13 +1,10 @@
 <?php
 
-
 namespace App\Enums;
 
 use App\Classes\CustomColors;
 use App\Enums\Concerns\Utilities;
-use Cassandra\Custom;
 use Filament\Support\Colors\Color;
-
 use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasLabel;
 use Spatie\Color\Rgb;
@@ -41,7 +38,7 @@ enum PrimaryColor: string implements HasColor, HasLabel
 
     public function getColor(): string|array|null
     {
-        return match($this){
+        return match ($this) {
             self::Blue => Color::Blue,
             self::Powder => CustomColors::Powder,
             self::Cyan => Color::Cyan,
@@ -67,20 +64,20 @@ enum PrimaryColor: string implements HasColor, HasLabel
     }
 
     public function getLabel(): ?string
-{
-    return ucfirst($this->value);
-}
+    {
+        return ucfirst($this->value);
+    }
 
     public function getHexCode(): string
     {
         $colorArray = $this->getColor();
 
-        if($colorArray !== null && isset($colorArray[600])){
+        if ($colorArray !== null && isset($colorArray[600])) {
             $rgbToString = $colorArray[600];
 
-        return Rgb::fromString("rgb({$rgbToString})")->toHex();
-    }
+            return Rgb::fromString("rgb({$rgbToString})")->toHex();
+        }
 
-    throw new UnexpectedValueException("The color {$this->value} does not have a hex code.");
-}
+        throw new UnexpectedValueException("The color {$this->value} does not have a hex code.");
+    }
 }

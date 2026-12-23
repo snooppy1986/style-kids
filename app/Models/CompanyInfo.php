@@ -17,6 +17,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $logo
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|CompanyInfo newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|CompanyInfo newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|CompanyInfo query()
@@ -28,6 +29,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @method static \Illuminate\Database\Eloquent\Builder|CompanyInfo whereLogo($value)
  * @method static \Illuminate\Database\Eloquent\Builder|CompanyInfo wherePhones($value)
  * @method static \Illuminate\Database\Eloquent\Builder|CompanyInfo whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class CompanyInfo extends Model
@@ -40,7 +42,7 @@ class CompanyInfo extends Model
         'address_ru',
         'address_ua',
         'logo',
-        'active'
+        'active',
     ];
 
     /*protected $casts = [
@@ -54,7 +56,7 @@ class CompanyInfo extends Model
 
     public function getLogo()
     {
-        if(str_starts_with($this->logo, 'http')){
+        if (str_starts_with($this->logo, 'http')) {
             return $this->logo;
         }
 

@@ -2,22 +2,26 @@
 
 namespace App\Livewire\Forms;
 
-use App\Models\Comment;
 use Illuminate\Database\Eloquent\Model;
-use Livewire\Attributes\Validate;
 use Livewire\Form;
 
 class CommentForm extends Form
 {
     public ?Model $model;
+
     public string $name = '';
+
     public string $email = '';
+
     public int $rating = 0;
+
     public string $body = '';
 
-    public function setModel(Model $model){
+    public function setModel(Model $model)
+    {
         $this->model = $model;
     }
+
     public function rules()
     {
         return [
@@ -35,12 +39,11 @@ class CommentForm extends Form
             [
                 'name' => $this->name,
                 'email' => $this->email,
-                'rating' =>$this->rating,
+                'rating' => $this->rating,
                 'body' => $this->body,
                 'active' => 1,
             ]
         );
         $this->reset(['rating', 'body']);
     }
-
 }

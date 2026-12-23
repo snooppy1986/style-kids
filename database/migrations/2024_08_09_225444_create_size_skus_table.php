@@ -1,7 +1,6 @@
 <?php
 
 use App\Models\Size;
-use App\Models\SizeSku;
 use App\Models\Sku;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

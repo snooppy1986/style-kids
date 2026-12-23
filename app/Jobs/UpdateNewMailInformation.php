@@ -15,7 +15,9 @@ use Illuminate\Queue\SerializesModels;
 class UpdateNewMailInformation implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
     protected $api_key;
+
     /**
      * Create a new job instance.
      */

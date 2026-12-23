@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|CategoryProduct newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|CategoryProduct newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|CategoryProduct query()
+ *
  * @mixin \Eloquent
  */
 class CategoryProduct extends Model

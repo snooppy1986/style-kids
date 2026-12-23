@@ -13,11 +13,17 @@ class ProductIndex extends Component
     use WithPagination;
 
     public $page_type;
+
     public $categories;
+
     public $price_max = 10000;
+
     public $price_min = 0;
+
     public $orderColumn = 'created_at';
+
     public $sortOrder = 'asc';
+
     public $listeners = ['priceRange'];
 
     public function mount()

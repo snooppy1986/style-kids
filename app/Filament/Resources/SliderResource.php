@@ -3,7 +3,6 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\SliderResource\Pages;
-use App\Filament\Resources\SliderResource\RelationManagers;
 use App\Models\Product;
 use App\Models\Slider;
 use Filament\Forms;
@@ -11,8 +10,6 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class SliderResource extends Resource
 {
@@ -21,9 +18,13 @@ class SliderResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-square-3-stack-3d';
 
     protected static ?string $navigationGroup = 'Контент';
-    protected static ?string $navigationLabel='Главный слайдер';
+
+    protected static ?string $navigationLabel = 'Главный слайдер';
+
     protected static ?string $modelLabel = 'слайд';
+
     protected static ?int $navigationSort = 4;
+
     public static function form(Form $form): Form
     {
         return $form
@@ -55,7 +56,7 @@ class SliderResource extends Resource
                     ->label('Статус')
                     ->onColor('success')
                     ->offColor('danger')
-                    ->required()
+                    ->required(),
             ]);
     }
 

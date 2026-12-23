@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Collection;
 
 class Sku extends Model
 {
@@ -20,7 +19,7 @@ class Sku extends Model
         'color',
         'discount_price',
         'new',
-        'hit'
+        'hit',
     ];
 
     public function product(): BelongsTo
@@ -37,5 +36,4 @@ class Sku extends Model
     {
         return $this->hasMany(SizeSku::class);
     }
-
 }

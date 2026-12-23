@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class OrderDelivery extends Model
 {
     use HasFactory;
+
     public $fillable = [
         'type',
         'area',
         'city',
-        'warehouse'
+        'warehouse',
     ];
 }

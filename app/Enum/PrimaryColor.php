@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Enums;
 
 use App\Enums\Concerns\Utilities;
@@ -41,7 +40,7 @@ enum PrimaryColor: string implements HasColor, HasLabel
 
     public function getColor(): string|array|null
     {
-        return match($this){
+        return match ($this) {
             self::Slate => Color::Slate,
             self::Gray => Color::Gray,
             self::Zinc => Color::Zinc,
@@ -76,7 +75,7 @@ enum PrimaryColor: string implements HasColor, HasLabel
     {
         $colorArray = $this->getColor();
 
-        if($colorArray !== null && isset($colorArray[600])){
+        if ($colorArray !== null && isset($colorArray[600])) {
             $rgbToString = $colorArray[600];
 
             return Rgb::fromString("rgb({$rgbToString})")->toHex();

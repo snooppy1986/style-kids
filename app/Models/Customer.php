@@ -24,13 +24,14 @@ class Customer extends Model
     protected $casts = [
         'birthday' => 'date',
     ];
+
     protected $fillable = [
         'name',
         'email',
         'photo',
         'gender',
         'phone',
-        'birthday'
+        'birthday',
     ];
 
     /** @return MorphToMany<Address> */
@@ -44,5 +45,4 @@ class Customer extends Model
     {
         return $this->hasMany(Comment::class);
     }
-
 }

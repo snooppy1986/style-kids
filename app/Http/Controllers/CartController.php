@@ -6,9 +6,7 @@ use App\Models\Product;
 use App\Models\Size;
 use App\Models\SizeSku;
 use App\Models\Sku;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
-
 
 class CartController extends Controller
 {
@@ -18,14 +16,14 @@ class CartController extends Controller
         $allSizes = Size::query()->get();
 
         $sizes = null;
-        if(Session::has('p_c')){
-            foreach (Session::get('p_c') as  $item){
+        if (Session::has('p_c')) {
+            foreach (Session::get('p_c') as $item) {
 
                 $product = Product::query()
                     ->with([
-                        'first_skus'=>function($query) use($item){
+                        'first_skus' => function ($query) use ($item) {
                             $query->where('id', '=', $item['skuCode']);
-                        }
+                        },
                     ])
                     ->where('id', $item['product_id'])
                     ->first();
@@ -57,6 +55,7 @@ class CartController extends Controller
                 }*/
             }
         }
+
         /*dd($products, Session::get('p_c'));*/
         return view('cart.index', compact('products'));
     }

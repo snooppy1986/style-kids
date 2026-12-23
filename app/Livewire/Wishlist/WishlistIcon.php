@@ -9,11 +9,13 @@ use Livewire\Component;
 class WishlistIcon extends Component
 {
     public $wishlist_count = null;
+
     public bool $home = false;
+
     public $wishlistProducts = [];
 
     protected $listeners = [
-        'wishlist-update' => 'updateWishList'
+        'wishlist-update' => 'updateWishList',
     ];
 
     public function mount()
@@ -51,7 +53,7 @@ class WishlistIcon extends Component
     public function render()
     {
         return view('livewire.wishlist.wishlist-icon-home', [
-            'wishlist_count' => $this->wishlist_count
+            'wishlist_count' => $this->wishlist_count,
         ]);
     }
 

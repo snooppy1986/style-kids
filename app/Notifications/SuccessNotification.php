@@ -2,30 +2,28 @@
 
 namespace App\Notifications;
 
-use App\Models\Product;
 use App\Models\User;
 use Carbon\Carbon;
-use Filament\Actions\Action;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
-use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Messages\BroadcastMessage;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
  * Class SuccessNotification
- * @package App\Notifications
  */
 class SuccessNotification extends Notification
 {
     use Queueable;
 
     protected $title;
+
     protected $icon;
+
     protected $body;
+
     protected $redirectTo;
+
     /**
      * Create a new notification instance.
      */
@@ -59,6 +57,7 @@ class SuccessNotification extends Notification
     public function toBroadcast($notifiable)
     {
         dump('notification');
+
         return new BroadcastMessage([
             'title' => 'Notification content!',
             'body' => null,
@@ -79,16 +78,16 @@ class SuccessNotification extends Notification
                 ->toBroadcast()
         );*/
 
-       /* return \Filament\Notifications\Notification::make()
-                    ->title('Test notification')
-                    ->success()
-                    ->getBroadcastMessage();*/
-       /* return new BroadcastMessage([
-           \Filament\Notifications\Notification::make()
-                ->title('test')
-                ->success()
-                ->broadcast()
-        ]);*/
+        /* return \Filament\Notifications\Notification::make()
+                     ->title('Test notification')
+                     ->success()
+                     ->getBroadcastMessage();*/
+        /* return new BroadcastMessage([
+            \Filament\Notifications\Notification::make()
+                 ->title('test')
+                 ->success()
+                 ->broadcast()
+         ]);*/
     }
 
     /**
@@ -97,10 +96,11 @@ class SuccessNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         dump('notification mail');
+
         return (new MailMessage)
-                    ->line('The introduction to the notification.')
-                    ->action('Notification Action', url('/'))
-                    ->line('Thank you for using our application!');
+            ->line('The introduction to the notification.')
+            ->action('Notification Action', url('/'))
+            ->line('Thank you for using our application!');
     }
 
     /**
@@ -122,6 +122,4 @@ class SuccessNotification extends Notification
             ])
             ->getDatabaseMessage();
     }
-
-
 }

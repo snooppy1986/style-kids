@@ -7,6 +7,7 @@ use Livewire\Component;
 class ShowProductButton extends Component
 {
     public $id;
+
     protected $listeners = ['priceRange' => 'priceRange'];
 
     public function dataModal($id)

@@ -2,30 +2,26 @@
 
 namespace App\Filament\Resources\SkuResource\RelationManagers;
 
-use App\Forms\Components\ColorSelect;
 use App\Models\Attribute;
 use App\Models\AttributeOption;
-use Filament\Actions\ActionGroup;
 use Filament\Forms;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
-
 use Filament\Forms\Set;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-
 
 class SkusRelationManager extends RelationManager
 {
     protected static string $relationship = 'skus';
+
     /*protected static ?string $label='';*/
     protected static ?string $title = 'Опции товара';
+
     public function form(Form $form): Form
     {
         return $form
@@ -40,9 +36,7 @@ class SkusRelationManager extends RelationManager
                                     //Attributes list
                                     Select::make('attribute_id')
                                         ->relationship('attribute', 'name')
-                                        ->afterStateUpdated(function (Set $set, $state){
-
-                                        })
+                                        ->afterStateUpdated(function (Set $set, $state) {})
                                         ->live(),
 
                                     //Option value size
@@ -52,7 +46,7 @@ class SkusRelationManager extends RelationManager
                                         ),*/
                                     Select::make('value')
                                         ->options(
-                                            function(Get $get, $state){
+                                            function (Get $get, $state) {
                                                 $attributes = AttributeOption::query()
                                                     ->where('attribute_id', $get('attribute_id'))
                                                     ->pluck('value', 'id')
@@ -61,14 +55,13 @@ class SkusRelationManager extends RelationManager
                                                 return $attributes;
                                             }
                                         )
-                                       ->visible(fn (Get $get): bool => $get('attribute_id')==1),
+                                        ->visible(fn (Get $get): bool => $get('attribute_id') == 1),
                                     //Option value color
                                     Forms\Components\ColorPicker::make('value')
-                                        ->visible(fn (Get $get): bool => $get('attribute_id')==2)
+                                        ->visible(fn (Get $get): bool => $get('attribute_id') == 2),
                                 ]),
 
                         ])->columnSpanFull(),
-
 
                     //Repeater product attributes
                     /*Repeater::make('attributeOptions')
@@ -106,7 +99,7 @@ class SkusRelationManager extends RelationManager
                         ])->columnSpanFull(),*/
 
                     //Sku product information
-                    Forms\Components\Grid::make(3)->schema(array(
+                    Forms\Components\Grid::make(3)->schema([
                         Forms\Components\TextInput::make('code')
                             ->label('Код'),
                         Forms\Components\TextInput::make('price')
@@ -117,15 +110,15 @@ class SkusRelationManager extends RelationManager
                         Forms\Components\TextInput::make('discount_price')
                             ->numeric()
                             ->step(1),
-                    )),
+                    ]),
 
-                    Forms\Components\Grid::make(3)->schema(array(
+                    Forms\Components\Grid::make(3)->schema([
                         Forms\Components\Toggle::make('new')
                             ->label('Новинка'),
                         Forms\Components\Toggle::make('hit')
                             ->label('Хит'),
-                    )),
-                ])->columnSpanFull()
+                    ]),
+                ])->columnSpanFull(),
             ]);
     }
 
@@ -140,15 +133,15 @@ class SkusRelationManager extends RelationManager
                 Tables\Columns\TextColumn::make('discount_price')->label('Цена со скидкой'),
                 Tables\Columns\IconColumn::make('new')->boolean()->label('Новинка'),
                 Tables\Columns\IconColumn::make('hit')->boolean()->label('Хит'),
-               /* Tables\Columns\TextColumn::make('attributes.name')
+                /* Tables\Columns\TextColumn::make('attributes.name')
                     ->label('Атрибут')
                     ->badge()
                     ->wrap(),*/
 
                 Tables\Columns\TextColumn::make('attributeOptions.value')
                     ->label('Атрибуты')
-                    ->formatStateUsing(function ($state){
-                        if( preg_match('/^#([a-f0-9]{6}|[a-f0-9]{3})$/i', $state) ){
+                    ->formatStateUsing(function ($state) {
+                        if (preg_match('/^#([a-f0-9]{6}|[a-f0-9]{3})$/i', $state)) {
                             return "Цвет <div style='background-color: $state;
                                         border-radius: 50%;
                                         width: 25px;
@@ -157,12 +150,13 @@ class SkusRelationManager extends RelationManager
                                         font-size: 10px;
                                         height: 25px'></div>";
                         }
+
                         return '<p style="line-height: 2; position: relative; top: -6px">Размер</p>'.$state;
 
                     })
                     ->badge()
                     ->wrapHeader()
-                    ->html()
+                    ->html(),
 
             ])
             ->filters([
@@ -175,7 +169,7 @@ class SkusRelationManager extends RelationManager
                 Tables\Actions\ActionGroup::make([
                     Tables\Actions\EditAction::make(),
                     Tables\Actions\DeleteAction::make(),
-                ])
+                ]),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
@@ -184,7 +178,7 @@ class SkusRelationManager extends RelationManager
             ]);
     }
 
-    public static function getPluralLabel():?string
+    public static function getPluralLabel(): ?string
     {
         return 'Опции товара';
     }

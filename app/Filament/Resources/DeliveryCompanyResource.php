@@ -3,25 +3,25 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\DeliveryCompanyResource\Pages;
-use App\Filament\Resources\DeliveryCompanyResource\RelationManagers;
 use App\Models\DeliveryCompany;
-use Filament\Actions\DeleteAction;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class DeliveryCompanyResource extends Resource
 {
     protected static ?string $model = DeliveryCompany::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
     protected static ?string $navigationGroup = 'Доставка';
+
     protected static ?string $modelLabel = 'почтовой компании';
+
     protected static ?int $navigationSort = 6;
+
     public static function form(Form $form): Form
     {
         return $form
@@ -68,7 +68,7 @@ class DeliveryCompanyResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make()
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
@@ -93,7 +93,7 @@ class DeliveryCompanyResource extends Resource
         ];
     }
 
-    public static function getPluralLabel():?string
+    public static function getPluralLabel(): ?string
     {
         return 'Список компаний';
     }

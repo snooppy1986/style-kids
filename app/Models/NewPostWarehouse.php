@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class NewPostWarehouse extends Model
 {
     use HasFactory;
+
     public $fillable = [
         'SiteKey',
         'Description',
@@ -56,6 +57,6 @@ class NewPostWarehouse extends Model
         'PostMachineType',
         'PostalCodeUA',
         'WarehouseIndex',
-        'BeaconCode'
+        'BeaconCode',
     ];
 }

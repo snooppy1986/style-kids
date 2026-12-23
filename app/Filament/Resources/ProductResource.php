@@ -2,13 +2,11 @@
 
 namespace App\Filament\Resources;
 
-use App\Filament\Resources\ProductResource\Pages;
-use App\Filament\Resources\ProductResource\RelationManagers;
 use App\Enums\PrimaryColor;
+use App\Filament\Resources\ProductResource\Pages;
 use App\Models\Product;
 use App\Models\Size;
 use App\Models\Sku;
-use Filament\Actions\Action;
 use Filament\Forms;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Section;
@@ -17,23 +15,29 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Forms\Get;
 use Filament\Forms\Set;
-use Illuminate\Database\Eloquent\Model;
-use Termwind\Enums\Color;
-use function Filament\Navigation\label;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Termwind\Enums\Color;
+
+use function Filament\Navigation\label;
 
 class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
-    protected static ?string $navigationLabel='Товары';
+
+    protected static ?string $navigationLabel = 'Товары';
+
     protected static ?string $modelLabel = 'Товара';
+
     protected static ?string $pluralModelLabel = 'Товары';
+
     protected static ?string $navigationIcon = 'heroicon-o-inbox-stack';
 
     protected static ?string $navigationGroup = 'Контент';
+
     protected static ?int $navigationSort = 1;
 
     public static function form(Form $form): Form
@@ -51,14 +55,14 @@ class ProductResource extends Resource
                                     //Repeater product attributes
                                     Section::make('Опции')
                                         ->headerActions([
-                                                \Filament\Forms\Components\Actions\Action::make('reset')
-                                                    ->label('Удалить все опции')
-                                                    ->modalHeading('Вы уверены что хотите удалить все опции товара?')
-                                                    ->modalDescription('Все опции товара будут удалены.')
-                                                    ->requiresConfirmation()
-                                                    ->color('danger')
-                                                    ->action(fn (Forms\Set $set) => $set('skus', [])),
-                                            ]
+                                            \Filament\Forms\Components\Actions\Action::make('reset')
+                                                ->label('Удалить все опции')
+                                                ->modalHeading('Вы уверены что хотите удалить все опции товара?')
+                                                ->modalDescription('Все опции товара будут удалены.')
+                                                ->requiresConfirmation()
+                                                ->color('danger')
+                                                ->action(fn (Forms\Set $set) => $set('skus', [])),
+                                        ]
                                         )
                                         ->schema(static::getRepeaterItemFormSchema()),
 
@@ -66,7 +70,7 @@ class ProductResource extends Resource
                                     Section::make('SEO')
                                         ->schema(
                                             static::getSeoInfoFormSchema()
-                                        )
+                                        ),
 
                                 ]),
 
@@ -84,7 +88,7 @@ class ProductResource extends Resource
                                     Forms\Components\Repeater::make('productGallery')
                                         ->label('Галерея')
                                         ->relationship()
-                                        ->default(['visible'=>true])
+                                        ->default(['visible' => true])
                                         ->schema([
                                             Forms\Components\FileUpload::make('image')
                                                 ->label('Картинка')
@@ -100,7 +104,7 @@ class ProductResource extends Resource
                                         ->deletable(true)
                                         ->defaultItems(1)
                                         ->addActionLabel('Добавить картинку в галерею')
-                                        ->columnSpan('full')
+                                        ->columnSpan('full'),
                                 ]),
 
                             /*Forms\Components\Wizard\Step::make('Опции товара')
@@ -192,9 +196,9 @@ class ProductResource extends Resource
                                     TextInput::make('keywords'),
                                     TextInput::make('description')
                                 ])*/
-                        ])
-                    ])->columnSpan(12)
-            ])->columns(12) ;
+                        ]),
+                    ])->columnSpan(12),
+            ])->columns(12);
     }
 
     public static function table(Table $table): Table
@@ -227,7 +231,7 @@ class ProductResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make()
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
@@ -252,7 +256,6 @@ class ProductResource extends Resource
 
         return $record;
     }*/
-
 
     public static function getNavigationBadge(): ?string
     {
@@ -285,7 +288,7 @@ class ProductResource extends Resource
     {
         return [
             //Name and slug ru
-            Forms\Components\Grid::make(2)->schema(array(
+            Forms\Components\Grid::make(2)->schema([
                 Forms\Components\TextInput::make('title_ru')
                     ->label('Название (рус.)')
                     ->required()
@@ -294,8 +297,8 @@ class ProductResource extends Resource
                     ->afterStateUpdated(function (Get $get, Set $set, ?string $operation, ?string $old, $state, ?Model $record) {
                         $set('slug_ru', time().'_'.Str::slug($state));
                     })
-                    ->afterStateUpdated(function (Get $get, Set $set, $state){
-                        $url = env('APP_URL').'/product/show/'.$get('slug_ru');
+                    ->afterStateUpdated(function (Get $get, Set $set, $state) {
+                        $url = rtrim((string) config('app.url'), '/').'/product/show/'.$get('slug_ru');
                         $set('canonical_url_ru', $url);
                     }),
 
@@ -303,11 +306,11 @@ class ProductResource extends Resource
                     ->label('Slug (рус.)')
                     ->maxLength(255)
                     ->unique(Product::class, 'slug_ru', fn ($record) => $record)
-                    ->readOnly()
+                    ->readOnly(),
                 /*->disabled(fn (?string $operation, ?Model $record) => $operation == 'edit' && $record->active)*/
-            )),
+            ]),
             //Name and slug ua
-            Forms\Components\Grid::make(2)->schema(array(
+            Forms\Components\Grid::make(2)->schema([
                 Forms\Components\TextInput::make('title_ua')
                     ->label('Название (укр.)')
                     ->required()
@@ -316,8 +319,8 @@ class ProductResource extends Resource
                     ->afterStateUpdated(function (Get $get, Set $set, ?string $operation, ?string $old, $state, ?Model $record) {
                         $set('slug_ua', time().'_'.Str::slug($state));
                     })
-                    ->afterStateUpdated(function (Get $get, Set $set, $state){
-                        $url = env('APP_URL').'/product/show/'.$get('slug_ua');
+                    ->afterStateUpdated(function (Get $get, Set $set, $state) {
+                        $url = rtrim((string) config('app.url'), '/').'/product/show/'.$get('slug_ua');
                         $set('canonical_url_ua', $url);
                     }),
 
@@ -325,9 +328,9 @@ class ProductResource extends Resource
                     ->label('Slug (укр.)')
                     ->maxLength(255)
                     ->unique(Product::class, 'slug_ua', fn ($record) => $record)
-                    ->readOnly()
+                    ->readOnly(),
                 /*->disabled(fn (?string $operation, ?Model $record) => $operation == 'edit' && $record->active)*/
-            )),
+            ]),
             //Category and status
             Forms\Components\Grid::make(1)
                 ->schema([
@@ -362,16 +365,16 @@ class ProductResource extends Resource
         return [
             TextInput::make('canonical_url_ru')
                 ->disabled()
-                ->default(function ($state){
-                    if($state){
+                ->default(function ($state) {
+                    if ($state) {
                         return 'text';
                     }
                 })
                 ->readOnly(),
             TextInput::make('canonical_url_ua')
                 ->disabled()
-                ->default(function ($state){
-                    if($state){
+                ->default(function ($state) {
+                    if ($state) {
                         return 'text';
                     }
                 })
@@ -381,7 +384,7 @@ class ProductResource extends Resource
             TextInput::make('keywords_ru'),
             TextInput::make('keywords_ua'),
             TextInput::make('description_ru'),
-            TextInput::make('description_ua')
+            TextInput::make('description_ua'),
         ];
     }
 
@@ -411,16 +414,17 @@ class ProductResource extends Resource
                                                 ]),
 
                                             ])
-                                            ->createOptionAction(fn($action) => $action->modalWidth('sm'))
-                                            ->createOptionUsing(function (array $data){
+                                            ->createOptionAction(fn ($action) => $action->modalWidth('sm'))
+                                            ->createOptionUsing(function (array $data) {
                                                 $size = Size::create([
-                                                   'value'=>$data['value']
+                                                    'value' => $data['value'],
                                                 ]);
+
                                                 return $size;
                                             }),
 
-                                        TextInput::make('count')
-                                    ])
+                                        TextInput::make('count'),
+                                    ]),
                                 ])
                                 ->addActionLabel('Добавить размер')
                                 ->columnSpanFull(),
@@ -431,18 +435,19 @@ class ProductResource extends Resource
                         Forms\Components\TextInput::make('code')
                             ->label('Код')
                             ->default(
-                                function (){
+                                function () {
                                     $skus_length = Sku::all()->count();
+
                                     return time().'_'.$skus_length;
                                 }
                             )
                             ->readOnly(),
                         Forms\Components\ColorPicker::make('color')
                             ->rgb()
-                            ->label('Цвет')
+                            ->label('Цвет'),
 
                     ]),
-                    Forms\Components\Grid::make(2)->schema(array(
+                    Forms\Components\Grid::make(2)->schema([
 
                         Forms\Components\TextInput::make('price')
                             ->label('Цена')
@@ -454,13 +459,13 @@ class ProductResource extends Resource
                             ->numeric()
                             ->step(1),
 
-                    )),
-                    Forms\Components\Grid::make(3)->schema(array(
+                    ]),
+                    Forms\Components\Grid::make(3)->schema([
                         Forms\Components\Toggle::make('new')
                             ->label('Новинка'),
                         Forms\Components\Toggle::make('hit')
                             ->label('Хит'),
-                    )),
+                    ]),
 
                 ])
                 ->addActionLabel('Добавить опцию')
@@ -468,15 +473,15 @@ class ProductResource extends Resource
         ];
     }
 
-   /*public function save(): void
-   {
-       try {
-           $data = $this->form->getState();
+    /*public function save(): void
+    {
+        try {
+            $data = $this->form->getState();
 
-           $this->handleRecordUpdate($this->record, $data);
-       }catch (Halt $exception){
-           return;
-       }
-   }*/
+            $this->handleRecordUpdate($this->record, $data);
+        }catch (Halt $exception){
+            return;
+        }
+    }*/
 
 }

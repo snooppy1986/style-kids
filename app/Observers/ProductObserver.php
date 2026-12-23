@@ -12,8 +12,8 @@ class ProductObserver
      */
     public function saved(Product $product): void
     {
-        if($product->isDirty('thumbnail')){
-            if($product->getOriginal('thumbnail')){
+        if ($product->isDirty('thumbnail')) {
+            if ($product->getOriginal('thumbnail')) {
                 Storage::disk('public')->delete($product->getOriginal('thumbnail'));
             }
 
@@ -25,9 +25,8 @@ class ProductObserver
      */
     public function deleted(Product $product): void
     {
-        if(!is_null($product->thumbnail)){
+        if (! is_null($product->thumbnail)) {
             Storage::disk('public')->delete($product->thumbnail);
         }
     }
-
 }

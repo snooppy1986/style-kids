@@ -12,7 +12,7 @@ class AttributeOption extends Model
 
     public $fillable = [
         'attribute_id',
-        'value'
+        'value',
     ];
 
     public function attribute(): BelongsTo

@@ -4,10 +4,7 @@ namespace App\View\Components;
 
 use App\Models\Category;
 use App\Models\CompanyInfo;
-use Closure;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Cookie;
 use Illuminate\View\Component;
 
 class AppLayout extends Component

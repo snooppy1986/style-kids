@@ -30,11 +30,12 @@ class OrderStats extends BaseWidget
             )
             ->perMonth()
             ->count();
+
         return [
             Stat::make('Заказов', $this->getPageTableQuery()->count())
                 ->chart(
                     $orderData
-                        ->map(fn(TrendValue $value) => $value->aggregate)
+                        ->map(fn (TrendValue $value) => $value->aggregate)
                         ->toArray()
                 ),
             /*Stat::make('Open orders', $this->getPageTableQuery()->whereIn('status', ['open', 'processing'])->count()),*/

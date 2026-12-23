@@ -4,8 +4,8 @@ namespace App\Livewire\Product;
 
 use App\Livewire\Concerns\ResolvesProductSize;
 use App\Models\Size;
-use Livewire\Component;
 use Livewire\Attributes\Title;
+use Livewire\Component;
 
 /*#[Title('Test Title')]*/
 class ProductShow extends Component
@@ -13,20 +13,31 @@ class ProductShow extends Component
     use ResolvesProductSize;
 
     public $product;
+
     public object $colors;
+
     public string $color;
+
     public $product_options = [];
+
     public $similar_products;
+
     public $sku;
+
     public object $sizes;
+
     /*public $size_id;*/
     public $opacity = false;
+
     public $key = 1;
+
     public $activeSize;
+
     protected $listeners = [
         'buyProduct',
-        'actionBuy'=>'buyProduct'
+        'actionBuy' => 'buyProduct',
     ];
+
     public function mount()
     {
         $this->count = 1;
@@ -34,15 +45,16 @@ class ProductShow extends Component
         $this->getSizes();
         $this->syncSkuSizes($this->sku);
     }
+
     public function rendered()
     {
         $this->dispatch('contentChanged');
     }
 
-    public function getSizes($size_id=null)
+    public function getSizes($size_id = null)
     {
-        if ($size_id){
-           /* $this->size_id = $size_id;*/
+        if ($size_id) {
+            /* $this->size_id = $size_id;*/
             $this->dispatch('getSize', $size_id);
         }
 
@@ -50,7 +62,7 @@ class ProductShow extends Component
 
     public function getSku($product, $color)
     {
-        if($color){
+        if ($color) {
             $this->sku = $product->skus()
                 ->where('color', '=', $color)
                 ->first();
@@ -58,7 +70,7 @@ class ProductShow extends Component
                 ? $this->sku->sizes->load('size')->sortBy('size.value')
                 : collect();
 
-        }else{
+        } else {
             $this->sku = $product->skus->first();
             $this->sizes = $this->sku
                 ? $this->sku->sizes->load('size')->sortBy('size.value')
@@ -68,17 +80,18 @@ class ProductShow extends Component
         }
         /*dd($this->sizes);*/
     }
+
     public function changeAttribute($sku_id)
     {
         $sku = $this->product->skus();
         $this->sku = $sku->where('id', $sku_id)->first();
     }
 
-
     public function sizeVal($size_id)
     {
         $this->dispatch('getSize', intval($size_id));
     }
+
     public function render()
     {
         return view('livewire.product.product-show');
@@ -90,13 +103,14 @@ class ProductShow extends Component
         $this->syncSkuSizes($this->sku);
 
     }
+
     public function changeSize($product_id, $size_id)
     {
 
         $this->activeSize = [
             'product_id' => $product_id,
             'size_id' => $size_id,
-            'size_value' => Size::query()->where('id', '=', $size_id)->first()?->value
+            'size_value' => Size::query()->where('id', '=', $size_id)->first()?->value,
         ];
         /*dd($product_id, $size_id);*/
     }

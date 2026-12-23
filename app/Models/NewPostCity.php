@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class NewPostCity extends Model
 {
     use HasFactory;
+
     public $fillable = [
         'Description',
         'DescriptionRu',
@@ -27,6 +28,6 @@ class NewPostCity extends Model
         'SettlementTypeDescription',
         'SettlementTypeDescriptionRu',
         'SpecialCashCheck',
-        'AreaDescriptionRu'
+        'AreaDescriptionRu',
     ];
 }

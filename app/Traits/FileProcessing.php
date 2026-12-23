@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Traits;
 
 use Illuminate\Support\Facades\File;
@@ -12,12 +13,13 @@ trait FileProcessing
     public function makeDirectory($path)
     {
         //Check if the directory already exists
-        if(!File::isDirectory($path)){
+        if (! File::isDirectory($path)) {
             dd('true');
         }
     }
 
-    public static function downloadFileFromUrl($str, $type){
+    public static function downloadFileFromUrl($str, $type)
+    {
         $filesData = [];
 
         foreach (explode(', ', (string) $str) as $url) {
@@ -35,6 +37,7 @@ trait FileProcessing
                     'path' => $path,
                     'name' => $fileName,
                 ];
+
                 continue;
             }
 
@@ -48,6 +51,7 @@ trait FileProcessing
                         'url' => $url,
                         'status' => $response->status(),
                     ]);
+
                     continue;
                 }
 
@@ -57,6 +61,7 @@ trait FileProcessing
                     'url' => $url,
                     'error' => $e->getMessage(),
                 ]);
+
                 continue;
             }
 

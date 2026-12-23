@@ -16,7 +16,7 @@
     <link href="{{ asset('css/home.css') }}?v={{ filemtime(public_path('css/home.css')) }}" rel="stylesheet">
 
     @section('metatags')
-        <title>{{ env('APP_TITLE') }} | Магазин одежды</title>
+        <title>{{ config('app.title') }} | Магазин одежды</title>
         <meta type="keywords" content="">
         <meta type="description" content="">
         <link rel="canonical" href="">

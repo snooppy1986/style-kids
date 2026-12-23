@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class AdditionalProductInformation extends Model
 {
     use HasFactory;
+
     public $fillable = ['new', 'hit'];
 }

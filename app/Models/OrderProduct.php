@@ -16,7 +16,7 @@ class OrderProduct extends Model
         'qty',
         'unit_price',
         'size',
-        'color'
+        'color',
     ];
 
     public function product(): HasOne

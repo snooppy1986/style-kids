@@ -3,7 +3,6 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\CategoryResource\Pages;
-use App\Filament\Resources\CategoryResource\RelationManagers;
 use App\Models\Category;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -12,18 +11,20 @@ use Filament\Forms\Set;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Support\Str;
 
 class CategoryResource extends Resource
 {
     protected static ?string $model = Category::class;
-    protected static ?string $label='';
+
+    protected static ?string $label = '';
+
     protected static ?string $navigationIcon = 'heroicon-o-queue-list';
 
     protected static ?string $navigationGroup = 'Контент';
+
     protected static ?int $navigationSort = 2;
+
     public static function form(Form $form): Form
     {
         return $form
@@ -39,11 +40,11 @@ class CategoryResource extends Resource
                                     ->required()
                                     ->maxLength(2048)
                                     ->live(onBlur: true)
-                                    ->afterStateUpdated(function (Set $set, ?string $state){
+                                    ->afterStateUpdated(function (Set $set, ?string $state) {
                                         $set('slug', time().'-'.Str::slug($state));
                                     })
-                                    ->afterStateUpdated(function (Get $get, Set $set, $state){
-                                        $url = env('APP_URL').'/category/show/'.$get('slug');
+                                    ->afterStateUpdated(function (Get $get, Set $set, $state) {
+                                        $url = rtrim((string) config('app.url'), '/').'/category/show/'.$get('slug');
                                         $set('canonical_url', $url);
                                     }),
                                 Forms\Components\TextInput::make('slug')
@@ -63,13 +64,13 @@ class CategoryResource extends Resource
                                     ->imageResizeTargetHeight('257'),
                                 Forms\Components\Select::make('parent_id')
                                     ->label('Родительская категория')
-                                    ->options(Category::all()->pluck('title_ru', 'id'))
+                                    ->options(Category::all()->pluck('title_ru', 'id')),
                             ]),
                         //Status
                         Forms\Components\Toggle::make('status')
                             ->label('Статус')
                             ->onColor('success')
-                            ->offColor('danger')
+                            ->offColor('danger'),
                     ]),
 
                 //Seo section
@@ -83,16 +84,12 @@ class CategoryResource extends Resource
                         Forms\Components\TextInput::make('keywords')
                             ->label('Ключевые слова'),
                         Forms\Components\TextInput::make('description')
-                            ->label("Описание страницы"),
-                    ])
+                            ->label('Описание страницы'),
+                    ]),
 
             ]);
     }
 
-    /**
-     * @param Table $table
-     * @return Table
-     */
     public static function table(Table $table): Table
     {
         return $table
@@ -144,7 +141,7 @@ class CategoryResource extends Resource
         ];
     }
 
-    public static function getPluralLabel():?string
+    public static function getPluralLabel(): ?string
     {
         return 'Категории';
     }

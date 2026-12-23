@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $active
  * @property \Illuminate\Support\Carbon|null $created_at
  * @property \Illuminate\Support\Carbon|null $updated_at
+ *
  * @method static \Illuminate\Database\Eloquent\Builder|Slider newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Slider newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder|Slider query()
@@ -25,6 +26,7 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder|Slider whereImage($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Slider whereProductId($value)
  * @method static \Illuminate\Database\Eloquent\Builder|Slider whereUpdatedAt($value)
+ *
  * @mixin \Eloquent
  */
 class Slider extends Model
@@ -36,12 +38,12 @@ class Slider extends Model
         'body_ru',
         'body_ua',
         'product_slug',
-        'active'
+        'active',
     ];
 
     public function getImage()
     {
-        if(str_starts_with($this->image, 'http')){
+        if (str_starts_with($this->image, 'http')) {
             return $this->image;
         }
 

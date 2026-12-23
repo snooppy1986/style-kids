@@ -10,7 +10,6 @@ use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ListRecords;
 use Maatwebsite\Excel\Facades\Excel;
 
-
 class ListCategories extends ListRecords
 {
     protected static string $resource = CategoryResource::class;
@@ -31,9 +30,9 @@ class ListCategories extends ListRecords
                         ->acceptedFileTypes([
                             'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
                             'application/vnd.ms-excel',
-                        ])
+                        ]),
                 ])
-                ->action(function (array $data){
+                ->action(function (array $data) {
                     $attachment = $data['attachment'] ?? null;
                     if (is_array($attachment)) {
                         $attachment = reset($attachment) ?: null;
@@ -56,7 +55,7 @@ class ListCategories extends ListRecords
                         ->send();
 
                     Excel::queueImport(new CategoriesImport, $path, null, \Maatwebsite\Excel\Excel::XLSX);
-                })
+                }),
         ];
     }
 }

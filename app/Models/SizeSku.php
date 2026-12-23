@@ -13,7 +13,7 @@ class SizeSku extends Model
     protected $fillable = [
         'size_id',
         'sku_id',
-        'count'
+        'count',
     ];
 
     public function size(): HasOne

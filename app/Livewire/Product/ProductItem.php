@@ -11,12 +11,19 @@ class ProductItem extends Component
     use ResolvesProductSize;
 
     public $product;
+
     public string $type = 'product';
+
     public $sku;
+
     public $colors = [];
+
     public $count = 1;
+
     public $sizes = null;
+
     public $activeSize;
+
     public bool $home = false;
 
     public function mount()

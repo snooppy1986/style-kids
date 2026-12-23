@@ -4,28 +4,26 @@ namespace App\Filament\Resources;
 
 use App\Enums\OrderStatus;
 use App\Filament\Resources\OrderResource\Pages;
-use App\Filament\Resources\OrderResource\RelationManagers;
 use App\Filament\Resources\OrderResource\RelationManagers\ProductsRelationManager;
 use App\Filament\Resources\OrderResource\Widgets\OrderStats;
 use App\Models\DeliveryCompany;
 use App\Models\Order;
-use App\Models\Product;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Model;
-use Stevebauman\Purify\Facades\Purify;
-
 
 class OrderResource extends Resource
 {
     protected static ?string $model = Order::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
     protected static ?string $navigationGroup = 'Контент';
+
     protected static ?int $navigationSort = 3;
+
     public static function form(Form $form): Form
     {
         return $form
@@ -48,12 +46,12 @@ class OrderResource extends Resource
 
                             Forms\Components\TextInput::make('email')
                                 ->label('Электронная почта')
-                                ->maxLength(256)
-                        ])
+                                ->maxLength(256),
+                        ]),
 
                 ]),
-                Forms\Components\Card::make()->schema(array(
-                    Forms\Components\Grid::make(1)->schema(array(
+                Forms\Components\Card::make()->schema([
+                    Forms\Components\Grid::make(1)->schema([
                         Forms\Components\Fieldset::make('delivery')
                             ->label('Доставка')
                             ->relationship('delivery')
@@ -67,18 +65,18 @@ class OrderResource extends Resource
                                 Forms\Components\TextInput::make('city')
                                     ->label('Город'),
                                 Forms\Components\TextInput::make('warehouse')
-                                    ->label('Отделение')
-                            ])
+                                    ->label('Отделение'),
+                            ]),
 
-                    ))
-                )),
+                    ]),
+                ]),
 
-                Forms\Components\Card::make()->schema(array(
+                Forms\Components\Card::make()->schema([
                     Forms\Components\ToggleButtons::make('status')
                         ->label('Статус')
                         ->inline()
-                        ->options(OrderStatus::class)
-                )),
+                        ->options(OrderStatus::class),
+                ]),
             ]);
     }
 
@@ -147,11 +145,11 @@ class OrderResource extends Resource
     {
         return [
             'index' => Pages\ManageOrders::route('/'),
-            'edit' => Pages\EditOrder::route('/{record}/edit')
+            'edit' => Pages\EditOrder::route('/{record}/edit'),
         ];
     }
 
-    public static function getPluralLabel():?string
+    public static function getPluralLabel(): ?string
     {
         return 'Заказы';
     }
@@ -159,15 +157,14 @@ class OrderResource extends Resource
     public static function getRelations(): array
     {
         return [
-            ProductsRelationManager::class
+            ProductsRelationManager::class,
         ];
     }
 
     public static function getWidgets(): array
     {
         return [
-            OrderStats::class
+            OrderStats::class,
         ];
     }
-
 }
